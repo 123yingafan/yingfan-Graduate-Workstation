@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>硕士生全维度成长工作台</title>
+<style>
+:root{
+  --bg1:#fff2f7; --bg2:#fde7f0; --bg3:#f3ecff;
+  --card:#ffffff; --card2:#fff7fb;
+  --ink:#4a3a44; --ink2:#8a7a84; --line:#f3dce8;
+  --pri:#e86a9c; --pri-d:#d44e87; --pri-l:#ffd9e8;
+  --gold:#e8b54a; --ok:#3fae6e; --warn:#e8843a; --bad:#e35b6d;
+  --blue:#7b8fd6; --shadow:0 6px 22px rgba(216,120,160,.16);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg3));
+  min-height:100vh;font-size:15px;line-height:1.5;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+a{color:var(--pri-d);text-decoration:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--pri-l);border-radius:8px}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{width:236px;flex:none;background:linear-gradient(180deg,#fff,#fff6fb);
+  border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--pri),#b06ad6);
+  display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--shadow)}
+.brand b{font-size:15px;display:block;line-height:1.2}
+.brand small{color:var(--ink2);font-size:11px}
+.navgroup{margin-top:8px}
+.navgroup>span{display:block;font-size:11px;color:var(--ink2);padding:10px 10px 4px;letter-spacing:.5px;font-weight:700}
+.navitem{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;color:var(--ink);margin:2px 0;font-size:14px;transition:.15s}
+.navitem svg{width:18px;height:18px;flex:none;stroke:var(--ink2)}
+.navitem:hover{background:var(--card2)}
+.navitem.active{background:var(--pri-l);color:var(--pri-d);font-weight:700}
+.navitem.active svg{stroke:var(--pri-d)}
+.navsub{padding-left:14px}
+.navsub .navitem{font-size:13px;padding:7px 10px}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar .stat{display:flex;flex-direction:column;line-height:1.15}
+.topbar .stat b{font-size:15px;color:var(--pri-d)}
+.topbar .stat small{font-size:11px;color:var(--ink2)}
+.topbar .grow{flex:1}
+.topbar .tools{display:flex;gap:8px;align-items:center}
+.syncbadge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:14px;background:#f1eef5;color:#9a9aa5;white-space:nowrap}
+.btn{padding:9px 14px;border-radius:12px;background:var(--pri);color:#fff;font-weight:600;font-size:13px;
+  box-shadow:var(--shadow);transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:var(--pri-d);border:1px solid var(--pri-l)}
+.btn.soft{background:var(--pri-l);color:var(--pri-d)}
+.btn.sm{padding:7px 11px;font-size:12px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #f3c2cb}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.content{padding:18px;max-width:1080px;width:100%;margin:0 auto;padding-bottom:90px}
+.pagehead{display:flex;align-items:center;gap:10px;margin:2px 0 16px;flex-wrap:wrap}
+.pagehead h2{margin:0;font-size:20px}
+.pagehead .sub{color:var(--ink2);font-size:13px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.subtab{padding:8px 14px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.subtab.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+
+/* cards */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:880px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.card.tint{background:var(--card2)}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card h3 svg{width:18px;height:18px;stroke:var(--pri)}
+.card .hint{color:var(--ink2);font-size:12px}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.tile b{font-size:22px;display:block;color:var(--pri-d)}
+.tile small{color:var(--ink2);font-size:12px}
+.tile .ic{width:30px;height:30px;border-radius:9px;background:var(--pri-l);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.tile .ic svg{width:17px;height:17px;stroke:var(--pri)}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row.gold{border:2px solid var(--gold);background:#fffaf0}
+.row .main{flex:1;min-width:0}
+.row .t{font-weight:600;font-size:14px}
+.row .m{color:var(--ink2);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ops{display:flex;gap:6px;flex:none}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;background:var(--pri-l);color:var(--pri-d);margin-right:5px}
+.tag.b{background:#e7eaff;color:#5a6bc0}
+.tag.g{background:#def3e6;color:#2f8c57}
+.tag.o{background:#ffe9d6;color:#c96a23}
+.tag.r{background:#fcdde2;color:#c33f53}
+.prio{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+.prio.h{background:#fcdde2;color:#c33f53}
+.prio.m{background:#ffe9d6;color:#c96a23}
+.prio.l{background:#e7eaff;color:#5a6bc0}
+.bar{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),#b06ad6);border-radius:6px}
+.badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700}
+.badge.red{background:#fcdde2;color:#c33f53}
+.badge.green{background:#def3e6;color:#2f8c57}
+.badge.gray{background:#eee;color:#888}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--pri-l);color:var(--pri-d);font-weight:700;font-size:12px}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#fff7fa}
+
+/* timer */
+.timer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:8px 0}
+.timer .dial{font-size:52px;font-weight:800;letter-spacing:2px;color:var(--pri-d);font-variant-numeric:tabular-nums}
+.timer .mode{display:flex;gap:6px}
+.timer .mode button{padding:6px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.timer .mode button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.timer .ctrl{display:flex;gap:10px}
+
+/* radar */
+.radar-wrap{display:flex;justify-content:center}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(80,40,60,.42);backdrop-filter:blur(3px);z-index:100;
+  display:none;align-items:flex-end;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media(min-width:640px){.modal-bg{align-items:center}.modal{border-radius:22px;animation:pop .2s ease}}
+@media(min-width:640px){@keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}}
+.modal h3{margin:0 0 14px;font-size:18px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+  background:#fffafc;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pri)}
+.field textarea{resize:vertical;min-height:80px}
+.modal .foot{display:flex;gap:10px;margin-top:8px}
+.modal .foot .btn{flex:1;justify-content:center}
+
+/* morning */
+.morning{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#ffd9e8,#e9def8);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.morning.show{display:flex}
+.morning .box{background:#fff;border-radius:24px;width:100%;max-width:430px;padding:26px 24px;
+  box-shadow:0 20px 60px rgba(200,90,140,.3);max-height:92vh;overflow-y:auto}
+.morning .box h2{margin:0 0 4px;font-size:21px}
+.morning .box .d{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.mstat{display:flex;gap:10px;margin-bottom:14px}
+.mstat .m{flex:1;background:var(--card2);border-radius:14px;padding:12px;text-align:center}
+.mstat .m b{display:block;font-size:18px;color:var(--pri-d)}
+.mstat .m small{color:var(--ink2);font-size:11px}
+.mrow{background:var(--card2);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.mrow .lab{color:var(--ink2);font-size:12px}
+.stars{color:var(--gold);font-size:18px;letter-spacing:2px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:rgba(60,30,45,.92);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;z-index:300;
+  opacity:0;pointer-events:none;transition:.3s;max-width:90vw}
+.toast.show{opacity:1;bottom:calc(100px + env(safe-area-inset-bottom))}
+
+/* bottom tab (mobile) */
+.bottomtab{display:none}
+@media(max-width:768px){
+  .side{display:none}
+  .bottomtab{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+  .bottomtab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink2);font-size:10px;padding:4px 0}
+  .bottomtab button svg{width:21px;height:21px;stroke:var(--ink2)}
+  .bottomtab button.active{color:var(--pri-d)}
+  .bottomtab button.active svg{stroke:var(--pri-d)}
+  .content{padding:14px;padding-bottom:96px}
+  .topbar{padding:9px 12px}.topbar .tools{flex-wrap:wrap;gap:6px;justify-content:flex-start}.topbar .tools .btn{font-size:12px;padding:7px 9px}
+}
+.empty{text-align:center;color:var(--ink2);padding:30px 10px;font-size:13px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.kv:last-child{border:none}
+.kv b{color:var(--pri-d)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:var(--pri-l);color:var(--pri-d);font-size:12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink2);font-size:13px;cursor:pointer;user-select:none;transition:.15s}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dangerzone{border:1px solid #f3c2cb;border-radius:14px;padding:14px;background:#fff6f8;margin-top:14px}
+.note{font-size:12px;color:var(--ink2);background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:10px;line-height:1.5}
+.muted{color:var(--ink2)}
+.search-row{cursor:pointer;transition:.15s}.search-row:hover{background:var(--card2)}.search-row .t{display:flex;gap:6px;align-items:center}.search-row svg{width:15px;height:15px;stroke:var(--pri)}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+textarea.copy{min-height:70px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 7v10l8 5 8-5V7z"/><path d="M12 22V12M4 7l8 5 8-5"/></svg></div>
+      <div><b>硕士生成长台</b><small>输入·执行·复盘·激励</small></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="stat"><b id="tbDate">--</b><small id="tbWeek">第--周</small></div>
+      <div class="stat"><b id="tbToday">0</b><small>今日积分</small></div>
+      <div class="stat"><b id="tbWeekP">0</b><small>本周积分</small></div>
+      <div class="stat"><b id="tbLevel">Lv.0 起步</b><small id="tbNext">距升级 --</small></div>
+      <div class="grow"></div>
+      <div class="tools">
+        <button class="btn ghost sm" id="btnExport">导出备份</button>
+        <button class="btn ghost sm" id="btnImport">导入恢复</button>
+        <button class="btn sm" id="btnMorning">晨间弹窗</button>
+        <button class="btn ghost sm" id="btnSearch"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg> 搜索</button>
+        <span id="syncBadge" class="syncbadge">— 未开启</span>
+      </div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<!-- BOTTOM TAB -->
+<nav class="bottomtab" id="bottomtab"></nav>
+
+<!-- MORNING MODAL -->
+<div class="morning" id="morning"><div class="box" id="morningBox"></div></div>
+
+<!-- GENERIC MODAL -->
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-bg" id="searchBg"><div class="modal" style="max-width:560px">
+  <div class="pagehead"><h2>全局搜索</h2><span class="sub">跨全部模块检索</span></div>
+  <div class="field"><input id="searchInput" placeholder="搜索任务 / 论文 / 文献 / 组会 / 财务 / 人际 / 日记…" style="font-size:16px"></div>
+  <div class="muted" id="searchEmpty" style="font-size:12px;padding:6px 2px">输入关键词，实时检索你工作台里的所有数据</div>
+  <div class="list" id="searchResults" style="max-height:62vh;overflow:auto"></div>
+</div></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<input type="file" id="fileInput" accept="application/json" style="display:none">
+
+<script>
+/* ============ ICONS (inline SVG) ============ */
+const IC={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 17v2a2 2 0 0 1-2 2H6"/>',
+ nav:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ heart:'<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-9 16-9 0 9-3 16-9 16zM4 20c2-4 5-6 9-8"/>',
+ star:'<path d="M12 3l2.7 5.8L21 9.5l-4.5 4.3 1.1 6.2L12 17l-5.6 3 1.1-6.2L3 9.5l6.3-.7z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 16 0v1"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14 2h-4l-.6 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L10 22h4l.6-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>',
+ calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a2 2 0 0 1 0 4h-3a2 2 0 0 0 0 4h4"/>',
+ fire:'<path d="M12 22c4 0 7-3 7-7 0-4-3-6-3-10-3 2-5 4-5 7a3 3 0 0 1-3 3c0 2 1 4 4 4z"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 4H4v2a3 3 0 0 0 3 3M17 4h3v2a3 3 0 0 1-3 3"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.3 7.3L4 21l1.7-5.7A8 8 0 1 1 21 12z"/>',
+ eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+ bolt2:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 10h5M9.5 14h5"/>',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/>',
+ note:'<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/>',
+ folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ download:'<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>'
+};
+function svg(name,cls){return '<svg viewBox="0 0 24 24" '+(cls?'class="'+cls+'" ':'')+'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[name]+'</svg>'}
+function ic(name){return svg(name);}
+
+/* ============ NAV STRUCTURE ============ */
+const NAV=[
+ {id:'home', name:'首页', icon:'home', sub:[
+   {id:'dashboard',name:'每日仪表盘'} ]},
+ {id:'research', name:'科研', icon:'flask', sub:[
+   {id:'write',name:'论文框架与写作'},{id:'lit',name:'文献检索'},
+   {id:'papers',name:'论文状态'},{id:'meetings',name:'组会纪要'},{id:'exps',name:'实验索引'},
+   {id:'milestone',name:'培养节点'},
+   {id:'navsites',name:'科研导航'},{id:'mentor',name:'导师应答'},{id:'fortune',name:'赛博算命'} ]},
+ {id:'plan', name:'计划', icon:'list', sub:[
+   {id:'plans',name:'计划中心'},{id:'review',name:'强制复盘'},{id:'points',name:'积分激励'} ]},
+ {id:'life', name:'生活', icon:'heart', sub:[
+   {id:'health',name:'健康中心'},{id:'finance',name:'财务中心'},{id:'social',name:'人际中心'} ]},
+ {id:'growth', name:'成长', icon:'leaf', sub:[
+   {id:'study',name:'学习中心'},{id:'diary',name:'日记素材'} ]},
+ {id:'tools', name:'工具', icon:'gear', sub:[
+   {id:'calendar',name:'日历视图'},{id:'settings',name:'全局设置'} ]}
+];
+
+/* ============ DB ============ */
+const PREFIX='wb_ms_';
+// 数据迁移：旧“博士生版”键(wb_phd_)一次性复制到“硕士生版”(wb_ms_)，保留历史数据
+(function(){const O='wb_phd_';for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.indexOf(O)===0){const nk=PREFIX+k.slice(O.length);if(!localStorage.getItem(nk))localStorage.setItem(nk,localStorage.getItem(k));}}})();
+// 旧“文献中心(lit)” → 新“文献检索(litRec)” 一次性迁移，保留历史文献
+(function(){const old=dbGet('lit',null);if(old&&Array.isArray(old)&&old.length&&!dbGet('litMigrated',false)){const recs=old.map(x=>({id:x.id||uid(),title:x.title||'未命名',source:x.journal||'',year:x.year||'',tags:x.level||'收藏',link:x.doi||'',direction:'',abstract:x.concl||'',keypoints:x.inspire||'',time:x.add||new Date().toISOString()}));dbSet('litRec',recs);dbSet('litMigrated',true);try{localStorage.removeItem(PREFIX+'lit');}catch(e){}}}());
+function dbGet(k,def){try{const v=localStorage.getItem(PREFIX+k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function dbSet(k,v){localStorage.setItem(PREFIX+k,JSON.stringify(v));schedulePush();}
+
+/* ============ CLOUD SYNC (Supabase) ============ */
+/* 数据在上传前用「同步口令」AES-GCM 加密，云端仅存密文；仅支持 https 环境 */
+let _pushTimer=null;
+function getSyncConfig(){const s=dbGet('settings',{});const sync=(s.sync&&s.sync.enabled)?s.sync:null;if(!sync)return null;if(sync.provider==='github')return (sync.ghOwner&&sync.ghRepo&&sync.ghPat)?sync:null;return (sync.url&&sync.anonKey)?sync:null;}
+function collectAll(){const o={};Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>{try{o[k.slice(PREFIX.length)]=JSON.parse(localStorage.getItem(k));}catch(e){o[k.slice(PREFIX.length)]=localStorage.getItem(k);}});return o;}
+function schedulePush(){const cfg=getSyncConfig();if(!cfg)return;syncStatus('syncing');clearTimeout(_pushTimer);_pushTimer=setTimeout(()=>{syncPush().catch(e=>syncStatus('error',e.message));},1200);}
+function syncStatus(state,msg){const el=document.getElementById('syncBadge');if(!el)return;const map={synced:['✓ 已同步','#2e9e5b'],syncing:['⟳ 同步中…','#e85d9c'],error:['⚠ 同步失败','#e23b3b'],off:['— 未开启','#9a9aa5']};const m=map[state]||map.off;el.textContent=(state==='error'&&msg)?('⚠ '+(msg||'').slice(0,18)):m[0];el.style.color=m[1];}
+const _salt=new TextEncoder().encode('wb_ms_sync_salt_v1');
+async function _deriveKey(pass){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:_salt,iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+function _b64u(arr){let s='';for(let i=0;i<arr.length;i++)s+=String.fromCharCode(arr[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function _fromb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');const bin=atob(s);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+async function encryptData(obj,pass){const key=await _deriveKey(pass);const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return _b64u(iv)+'.'+_b64u(new Uint8Array(ct));}
+async function decryptData(b64,pass){const key=await _deriveKey(pass);const p=b64.indexOf('.');const iv=_fromb64u(b64.slice(0,p));const ct=_fromb64u(b64.slice(p+1));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);return JSON.parse(new TextDecoder().decode(pt));}
+async function syncPush(){const cfg=getSyncConfig();if(!cfg)return;if(!crypto||!crypto.subtle)throw new Error('需 https 环境');const blob=await encryptData(collectAll(),cfg.passphrase);if(cfg.provider==='github'){await ghPush(blob,cfg);}else{const url=cfg.url.replace(/\/+$/,'')+'/rest/v1/workbench_data';const headers={'apikey':cfg.anonKey,'Authorization':'Bearer '+cfg.anonKey,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'};const res=await fetch(url,{method:'POST',headers,body:JSON.stringify({key:'store',val:blob,updated_at:new Date().toISOString()})});if(!res.ok)throw new Error('上传失败'+res.status);}syncStatus('synced');}
+async function syncPull(){const cfg=getSyncConfig();if(!cfg)return 0;if(!crypto||!crypto.subtle)throw new Error('需 https 环境');let blob=null;if(cfg.provider==='github'){blob=await ghPull(cfg);}else{const url=cfg.url.replace(/\/+$/,'')+'/rest/v1/workbench_data?key=eq.store&select=val,updated_at';const headers={'apikey':cfg.anonKey,'Authorization':'Bearer '+cfg.anonKey};const res=await fetch(url,{headers});if(!res.ok)throw new Error('拉取失败'+res.status);const rows=await res.json();if(rows&&rows[0]&&rows[0].val)blob=rows[0].val;}if(!blob){syncStatus('synced');return 0;}const obj=await decryptData(blob,cfg.passphrase);let n=0;Object.keys(obj).forEach(k=>{localStorage.setItem(PREFIX+k,JSON.stringify(obj[k]));n++;});syncStatus('synced');return n;}
+async function ghPush(content,cfg){const path=(cfg.ghPath||'data/workbench.json');const branch=(cfg.ghBranch||'main');const api='https://api.github.com/repos/'+encodeURIComponent(cfg.ghOwner)+'/'+encodeURIComponent(cfg.ghRepo)+'/contents/'+path;const auth={'Authorization':'Bearer '+cfg.ghPat,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};let sha=null;try{const g=await fetch(api+'?ref='+encodeURIComponent(branch),{headers:auth});if(g.ok){const j=await g.json();sha=j.sha;}else if(g.status!==404){throw new Error('读取仓库失败 '+g.status);}}catch(e){if(e&&String(e.message).indexOf('读取仓库失败')>=0)throw e;}const body={message:'workbench sync '+new Date().toISOString(),content:btoa(unescape(encodeURIComponent(content))),branch:branch};if(sha)body.sha=sha;const res=await fetch(api,{method:'PUT',headers:Object.assign({},auth,{'Content-Type':'application/json'}),body:JSON.stringify(body)});if(!res.ok){if(res.status===409)throw new Error('冲突，请先点「立即拉取+上传」');throw new Error('上传失败 '+res.status);}}
+async function ghPull(cfg){const path=(cfg.ghPath||'data/workbench.json');const branch=(cfg.ghBranch||'main');const api='https://api.github.com/repos/'+encodeURIComponent(cfg.ghOwner)+'/'+encodeURIComponent(cfg.ghRepo)+'/contents/'+path;const auth={'Authorization':'Bearer '+cfg.ghPat,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const res=await fetch(api+'?ref='+encodeURIComponent(branch),{headers:auth});if(res.status===404)return null;if(!res.ok)throw new Error('拉取失败 '+res.status);const j=await res.json();if(!j.content)return null;return decodeURIComponent(escape(atob(j.content.replace(/\s/g,''))));}
+async function manualSync(){try{const n=await syncPull();if(n>0)toast('已从云端拉取 '+n+' 项');await syncPush();toast('已上传至云端');}catch(e){syncStatus('error',e.message);toast('同步出错：'+e.message);}}
+function saveSync(){const s=dbGet('settings',{});const prov=$('sSyncProv').value;const sync={enabled:$('sSyncOn').checked,provider:prov,passphrase:$('sSyncPass').value};if(prov==='github'){sync.ghOwner=$('sGhOwner').value.trim();sync.ghRepo=$('sGhRepo').value.trim();sync.ghBranch=$('sGhBranch').value.trim()||'main';sync.ghPath=$('sGhPath').value.trim()||'data/workbench.json';sync.ghPat=$('sGhPat').value.trim();}else{sync.url=$('sSyncUrl').value.trim();sync.anonKey=$('sSyncKey').value.trim();}s.sync=sync;dbSet('settings',s);toast('同步设置已保存');if(sync.enabled)manualSync();}
+function toggleSyncProv(){const p=$('sSyncProv').value;$('ghBox').style.display=(p==='github')?'block':'none';$('sbBox').style.display=(p==='supabase')?'block':'none';}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const D=(s)=>{const d=new Date(s+'T00:00:00');return isNaN(d)?new Date():d;};
+const daysBetween=(a,b)=>Math.round((D(b)-D(a))/86400000);
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const fmtDate=d=>{const x=new Date(d+'T00:00:00');const w=['周日','周一','周二','周三','周四','周五','周六'][x.getDay()];return (x.getMonth()+1)+'月'+x.getDate()+'日 '+w;};
+
+/* ============ POINTS / LEVELS ============ */
+function addPoints(reason,delta,silent){
+  const log=dbGet('pointsLog',[]);
+  const balance=(log.length?log[log.length-1].balance:0)+delta;
+  log.push({id:uid(),time:new Date().toISOString(),reason,delta,balance});
+  dbSet('pointsLog',log);
+  if(!silent)toast((delta>=0?'+':'')+delta+' 分 · '+reason);
+  refreshTop();
+}
+function getLevel(total){
+  const t=total;let name='起步',next=500,lv=0;
+  if(t>=10000){return{name:'大佬',lv:Math.floor((t-10000)/10000)+5,next:null,cur:10000,span:10000};}
+  const tiers=[[0,500,'起步'],[500,2000,'熟手'],[2000,5000,'骨干'],[5000,10000,'大牛']];
+  for(let i=0;i<tiers.length;i++){if(t>=tiers[i][1]||i===tiers.length-1){const [a,b,n]=tiers[i];if(t>=a){name=n;lv=i+1;if(t<b){next=b;cur=a;span=b-a;break;}}}}
+  return{name,lv,next,cur:name==='大佬'?10000:tiers[lv-1]?tiers[lv-1][0]:0,span:next?next-(tiers[lv-1]?tiers[lv-1][0]:0):0};
+}
+function todayPoints(){const log=dbGet('pointsLog',[]);const t=todayStr();return log.filter(l=>l.time.slice(0,10)===t&&l.delta>0).reduce((s,l)=>s+l.delta,0);}
+function weekPoints(){const log=dbGet('pointsLog',[]);const now=new Date();const ws=new Date(now);ws.setDate(now.getDate()-now.getDay());const wt=ws.toISOString().slice(0,10);return log.filter(l=>l.time.slice(0,10)>=wt&&l.delta>0).reduce((s,l)=>s+l.delta,0);}
+function totalPoints(){const log=dbGet('pointsLog',[]);return log.length?log[log.length-1].balance:0;}
+
+/* ============ STATE ============ */
+let curView='home', curSub='dashboard';
+const $=id=>document.getElementById(id);
+
+/* ============ RENDER TOPBAR ============ */
+function refreshTop(){
+  const now=new Date();
+  const prof=dbGet('profile',{});
+  const start=prof.enroll?D(prof.enroll):D('2024-09-01');
+  const days=Math.max(0,daysBetween(start.toISOString().slice(0,10),todayStr()));
+  const weekOfYear=Math.ceil(((now-new Date(now.getFullYear(),0,1))/86400000+new Date(now.getFullYear(),0,1).getDay())/7);
+  $('tbDate').textContent=(now.getMonth()+1)+'月'+now.getDate()+'日';
+  const grade=prof.grade||'硕士';
+  $('tbWeek').textContent=grade+'·入学'+days+'天';
+  $('tbToday').textContent=todayPoints();
+  $('tbWeekP').textContent=weekPoints();
+  const lv=getLevel(totalPoints());
+  $('tbLevel').textContent='Lv.'+lv.lv+' '+lv.name;
+  $('tbNext').textContent=lv.next?('距升级 '+(lv.next-totalPoints())+'分'):'已封顶';
+}
+
+/* ============ NAV RENDER ============ */
+function renderNav(){
+  const nav=$('nav');nav.innerHTML='';
+  NAV.forEach(g=>{
+    const grp=document.createElement('div');grp.className='navgroup';
+    grp.innerHTML='<span>'+esc(g.name)+'</span>';
+    g.sub.forEach(s=>{
+      const it=document.createElement('div');
+      it.className='navitem'+(curView===g.id&&curSub===s.id?' active':'')+(g.sub.length>1?' navsub':'');
+      it.innerHTML=(g.sub.length>1?'':svg(g.icon))+'<span>'+esc(s.name)+'</span>';
+      it.onclick=()=>{curView=g.id;curSub=s.id;render();window.scrollTo(0,0);};
+      grp.appendChild(it);
+    });
+    if(g.sub.length===1){grp.querySelector('span').outerHTML='';}
+    nav.appendChild(grp);
+  });
+  // bottom tab
+  const bt=$('bottomtab');bt.innerHTML='';
+  NAV.forEach(g=>{
+    const b=document.createElement('button');
+    b.className=(curView===g.id?' active':'');
+    b.innerHTML=svg(g.icon)+'<span>'+g.name+'</span>';
+    b.onclick=()=>{curView=g.id;curSub=g.sub[0].id;render();window.scrollTo(0,0);};
+    bt.appendChild(b);
+  });
+}
+
+/* ============ ROUTER ============ */
+const VIEWS={
+  dashboard:renderDashboard, papers:renderPapers, meetings:renderMeetings, exps:renderExps,
+  milestone:renderMilestone, ideas:renderIdeas, lit:renderLit, navsites:renderNavsites,
+  write:renderWrite, mentor:renderMentor, fortune:renderFortune, plans:renderPlans, review:renderReview,
+  points:renderPoints, health:renderHealth, finance:renderFinance, social:renderSocial,
+  study:renderStudy, diary:renderDiary, calendar:renderCalendar, settings:renderSettings
+};
+function render(){
+  renderNav();
+  const fn=VIEWS[curSub]||renderDashboard;
+  fn();
+  const g=NAV.find(n=>n.id===curView);
+  if(g&&g.sub.length>1){
+    const st='<div class="subtabs">'+g.sub.map(s=>'<button class="subtab'+(s.id===curSub?' active':'')+'" onclick="gotoSub(\''+s.id+'\')">'+esc(s.name)+'</button>').join('')+'</div>';
+    $('content').insertAdjacentHTML('afterbegin',st);
+  }
+  refreshTop();
+}
+function gotoSub(id){curSub=id;render();window.scrollTo(0,0);}
+
+/* ============ GLOBAL SEARCH ============ */
+function openSearch(){$('searchBg').classList.add('show');$('searchInput').value='';renderSearch('');setTimeout(()=>$('searchInput').focus(),60);}
+function closeSearch(){$('searchBg').classList.remove('show');}
+function renderSearch(q){
+  const box=$('searchResults'),empty=$('searchEmpty');
+  if(!q){empty.style.display='block';box.innerHTML='';return;}
+  empty.style.display='none';
+  const res=searchAll(q);
+  if(!res.length){box.innerHTML='<div class="empty">没有匹配「'+esc(q)+'」的内容</div>';return;}
+  box.innerHTML=res.slice(0,60).map(r=>'<div class="row search-row" data-view="'+r.view+'" data-sub="'+r.sub+'"><div class="main"><div class="t">'+ic(r.icon)+' '+esc(r.title)+'</div><div class="m">'+esc(r.cat)+'</div></div></div>').join('');
+  Array.from(box.querySelectorAll('.search-row')).forEach(el=>el.onclick=()=>jumpTo(el.dataset.view,el.dataset.sub));
+}
+function jumpTo(view,sub){closeSearch();curView=view;curSub=sub;render();window.scrollTo(0,0);}
+function searchAll(q){
+  q=(q||'').trim().toLowerCase();if(!q)return [];
+  const out=[];const push=(view,sub,icon,cat,title)=>{const hay=(title||'')+' '+(cat||'');if(hay.toLowerCase().indexOf(q)>=0)out.push({view,sub,icon,cat,title});};
+  dbGet('tasks',[]).forEach(t=>push('plan','plans','target','任务·'+(t.cat||''),t.title||'未命名'));
+  dbGet('papers',[]).forEach(p=>push('research','papers','flask','论文·'+(p.status||''),p.title||'未命名'));
+  dbGet('meetings',[]).forEach(m=>push('research','meetings','user','组会·'+(m.mentor||''),m.gain||''));
+  dbGet('exps',[]).forEach(e=>push('research','exps','flask','实验·'+(e.cat||''),e.name||''));
+  dbGet('ideas',[]).forEach(i=>push('research','lit','bolt2','闪念·'+(i.tag||''),i.text||''));
+  dbGet('litRec',[]).forEach(l=>push('research','lit','book','文献·'+(l.tags||''),l.title||' '+(l.abstract||'')));
+  dbGet('plans',[]).forEach(p=>push('plan','plans','list','计划·'+(p.type||''),p.title||''));
+  dbGet('review',[]).forEach(r=>push('plan','review','note','复盘·'+(r.type||''),r.q1||''));
+  const h=dbGet('health',{});Object.keys(h).forEach(d=>{const v=h[d];push('life','health','heart','健康·'+d,(v.reason&&v.reason!=='无'?'状态：'+v.reason:'健康打卡')+(v.exercise>0?' 运动'+v.exercise+'min':''));});
+  dbGet('finance',[]).forEach(f=>push('life','finance','coin',f.type+'·'+(f.cat||''),f.note||''));
+  dbGet('social',[]).forEach(s=>push('life','social','user','人际·'+(s.role||''),s.name||''));
+  dbGet('study',[]).forEach(s=>push('growth','study','leaf','技能·'+(s.goal||''),s.name||''));
+  dbGet('sentences',[]).forEach(x=>push('growth','study','note','金句·'+(x.scene||''),x.text||''));
+  dbGet('diary',[]).forEach(d=>push('growth','diary','note','日记·'+(d.type||''),d.content||''));
+  dbGet('materials',[]).forEach(m=>push('growth','diary','note','素材·'+(m.tag||''),m.text||''));
+  dbGet('memos',[]).forEach(m=>push('plan','plans','note','备忘',m.text||''));
+  dbGet('navsites',[]).forEach(s=>push('research','navsites','link','导航·'+(s.cat||''),s.name||''));
+  dbGet('writeChat',[]).forEach(m=>push('research','write','edit',(m.role==='user'?'写作指令':'写作产出')+'·'+(m.mode||''),m.text||''));
+  dbGet('writeGlossary',[]).forEach(t=>push('research','write','folder','术语·'+(t.en||''),t.zh||''));
+  return out;
+}
+
+/* ============ helpers ============ */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900);}
+function openModal(html){$('modal').innerHTML=html;$('modalBg').classList.add('show');}
+function closeModal(){$('modalBg').classList.remove('show');}
+$('modalBg').addEventListener('click',e=>{if(e.target===$('modalBg'))closeModal();});
+function confirmDialog(msg){return new Promise(r=>{openModal('<h3>确认操作</h3><p class="muted">'+msg+'</p><div class="foot"><button class="btn soft" onclick="closeModal();arguments[0]&&0">取消</button><button class="btn danger" id="cfm">确认删除</button></div>');$('cfm').onclick=()=>{closeModal();r(true);};});}
+
+/* generic list item ops */
+function opsEdit(id){return '<button class="btn ghost sm" onclick="editItem(\''+curSub+'\',\''+id+'\')" style="border:1px solid var(--line)">'+svg('edit')+' 编辑</button>';}
+function opsDel(id){return '<button class="btn danger sm" onclick="delItem(\''+curSub+'\',\''+id+'\')" style="background:var(--bad);color:#fff;border-color:var(--bad)">'+svg('trash')+' 删除</button>';}
+function editItem(sub,id){const m=MODALS[sub];if(m)m(id);}
+function delItem(sub,id){
+  const arr=dbGet(sub,[]);const item=arr.find(x=>x.id===id);
+  confirmDialog('确定删除「'+(item&&item.title||item&&item.name||'该项')+'」？此操作不可撤销。').then(ok=>{
+    if(ok){dbSet(sub,arr.filter(x=>x.id!==id));toast('已删除');render();}
+  });
+}
+
+/* ============ DASHBOARD ============ */
+function renderDashboard(){
+  const c=$('content');
+  const tasks=dbGet('tasks',[]);
+  const overdue=tasks.filter(t=>!t.done&&t.due&&daysBetween(todayStr(),t.due)<0);
+  const todayTasks=tasks.filter(t=>!t.done&&(!t.due||daysBetween(todayStr(),t.due)>=0)).sort((a,b)=>prioRank(b)-prioRank(a));
+  const stake=dbGet('stake',{});
+  const papers=dbGet('papers',[]);
+  const near=papers.filter(p=>p.due&&daysBetween(todayStr(),p.due)<=7&&p.status!=='发表').sort((a,b)=>daysBetween(todayStr(),a.due)-daysBetween(todayStr(),b.due));
+  // today handle zone (铁律5)
+  let handle='';
+  if(overdue.length||near.length){
+    handle='<div class="card tint" style="border:1px solid #f3c2cb"><h3>'+svg('bolt')+' 今天要处理</h3><div class="list">';
+    overdue.forEach(t=>{handle+='<div class="row" style="border-color:#f3a9b5"><div class="main"><div class="t" style="color:#c33f53">'+esc(t.title)+'</div><div class="m">已逾期 '+Math.abs(daysBetween(todayStr(),t.due))+' 天 · '+esc(t.cat||'')+'</div></div><div class="ops"><button class="btn sm" onclick="quickDone(\''+t.id+'\')">完成</button></div></div>';});
+    near.forEach(p=>{const d=daysBetween(todayStr(),p.due);handle+='<div class="row"><div class="main"><div class="t">'+esc(p.title)+'</div><div class="m">'+(d<0?'逾期':('剩 '+d+' 天'))+'截止 · '+esc(p.status)+'</div></div><div class="ops"><span class="badge '+(d<=1?'red':'gray')+'">'+p.status+'</span></div></div>';});
+    handle+='</div></div>';
+  }
+  c.innerHTML=handle+`
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="tile"><div class="ic">${ic('target')}</div><b id="progPct">0%</b><small>总体学业进度</small></div>
+    <div class="tile"><div class="ic">${ic('clock')}</div><b id="focusToday">0m</b><small>今日专注</small></div>
+    <div class="tile"><div class="ic">${ic('fire')}</div><b id="streak">0</b><small>连续记录天数</small></div>
+    <div class="tile"><div class="ic">${ic('coin')}</div><b>${totalPoints()}</b><small>累计积分</small></div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>${ic('clock')} 全局专注计时器</h3>
+      <div class="timer">
+        <div class="dial" id="dial">25:00</div>
+        <div class="mode">
+          <button class="on" data-m="pomo" onclick="setMode('pomo',this)">番茄 25+5</button>
+          <button data-m="count" onclick="setMode('count',this)">正计时</button>
+          <button data-m="down" onclick="setMode('down',this)">倒计时</button>
+        </div>
+        <div class="ctrl">
+          <button class="btn" id="tStart" onclick="toggleTimer()">开始</button>
+          <button class="btn ghost" onclick="resetTimer()">重置</button>
+        </div>
+        <div class="hint" id="tState">未开始</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>${ic('chart')} 六维成长雷达</h3>
+      <div class="radar-wrap" id="radar"></div>
+      <div class="hint" style="text-align:center">每周一0点刷新 · 哪个角凹了就补哪</div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h3>${ic('list')} 今日待办 <span class="pill" onclick="openTaskModal()">+ 新增</span></h3>
+      <div class="list" id="todoList"></div>
+    </div>
+    <div class="card">
+      <h3>${ic('trophy')} 学业等级</h3>
+      <div id="levelCard"></div>
+    </div>
+  </div>`;
+  computeProgress();
+  renderTodoList(todayTasks,stake);
+  renderLevelCard();
+  drawRadar();
+  initTimer();
+  bindStake();
+}
+function prioRank(t){return t.prio==='高'?3:t.prio==='中'?2:1;}
+function quickDone(id){const arr=dbGet('tasks',[]);const t=arr.find(x=>x.id===id);if(t){t.done=true;t.doneTime=new Date().toISOString();t.progress=100;dbSet('tasks',arr);addPoints('完成任务',20);render();}}
+function renderTodoList(list,stake){
+  const el=$('todoList');if(!list.length){el.innerHTML='<div class="empty">今天还没有任务，点上面 + 新增 一个吧</div>';return;}
+  el.innerHTML=list.map(t=>{
+    const isStake=stake&&stake.taskId===t.id&&stake.date===todayStr();
+    return '<div class="row'+(isStake?' gold':'')+'"><div class="main"><div class="t">'+esc(t.title)+(isStake?' <span class="badge" style="background:#fff3d6;color:#b8860b">已押'+(stake.amount||50)+'分</span>':'')+'</div><div class="m"><span class="prio '+(t.prio==='高'?'h':t.prio==='中'?'m':'l')+'">'+t.prio+'</span> '+esc(t.cat||'')+(t.due?' · 截止 '+t.due:'')+'</div><div class="bar"><i style="width:'+(t.progress||0)+'%"></i></div></div><div class="ops"><button class="btn sm" onclick="quickDone(\''+t.id+'\')">完成</button></div></div>';
+  }).join('');
+}
+function renderLevelCard(){
+  const lv=getLevel(totalPoints());
+  const pct=lv.next?Math.round((totalPoints()-lv.cur)/lv.span*100):100;
+  $('levelCard').innerHTML='<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pri),#b06ad6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800">'+lv.lv+'</div><div><div style="font-weight:700;font-size:16px">'+lv.name+'</div><div class="muted" style="font-size:12px">Lv.'+lv.lv+' · 共 '+totalPoints()+' 分</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="hint" style="margin-top:6px">'+(lv.next?('距下一级 '+lv.name+' → 还差 '+(lv.next-totalPoints())+' 分'):'已封顶，大佬！')+'</div><div class="kv"><span>连续记录</span><b id="streak2">'+streakDays()+' 天</b></div>';
+  const s2=$('streak2');const s1=$('streak');if(s2)s2.textContent=streakDays()+' 天';if(s1)s1.textContent=streakDays();
+}
+function streakDays(){const log=dbGet('pointsLog',[]);if(!log.length)return 0;const days=new Set(log.map(l=>l.time.slice(0,10)));let s=0;let d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(days.has(k)){s++;d.setDate(d.getDate()-1);}else break;}return s;}
+function computeProgress(){
+  const papers=dbGet('papers',[]);const total=papers.length||1;
+  const done=papers.filter(p=>p.status==='发表').length;
+  const pct=Math.min(100,Math.round((done/total)*100*3+ (streakDays()>0?20:0) + (dbGet('tasks',[]).filter(t=>t.done).length>0?15:0)));
+  const el=$('progPct');if(el)el.textContent=pct+'%';
+}
+function bindStake(){
+  // auto settle
+  const stake=dbGet('stake',{});
+  if(stake.date&&stake.date!==todayStr()&&!stake.settled){
+    const arr=dbGet('tasks',[]);const t=arr.find(x=>x.id===stake.taskId);
+    if(t&&t.done){addPoints('押注返还',stake.amount*2);}
+    else{addPoints('押注失败扣除',-stake.amount);const log=dbGet('failLog',[]);log.push({date:stake.date,task:stake.taskTitle});dbSet('failLog',log);}
+    stake.settled=true;dbSet('stake',stake);
+  }
+}
+function openTaskModal(preset){
+  const p=dbGet('profile',{});
+  openModal(`<h3>新增今日任务</h3>
+   <div class="field"><label>任务标题</label><input id="tTitle" placeholder="例：写完论文第三章初稿"></div>
+   <div class="field"><label>分类标签</label><input id="tCat" placeholder="核心科研 / 文献阅读 / 日常事务" value="${preset&&preset.cat||''}"></div>
+   <div class="field"><label>优先级</label><select id="tPrio"><option>高</option><option selected>中</option><option>低</option></select></div>
+   <div class="field"><label>截止日期（可选）</label><input id="tDue" type="date"></div>
+   <div class="field"><label><input type="checkbox" id="tStake" style="width:auto"> 设为今日押注任务（押 ${dbGet('settings',{}).stakeDefault||50} 分，完成翻倍返还）</label></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveTask()">保存</button></div>`);
+  if(preset)$('tTitle').value=preset.title||'';
+}
+function saveTask(){
+  const title=$('tTitle').value.trim();if(!title){toast('请填标题');return;}
+  const tasks=dbGet('tasks',[]);
+  const t={id:uid(),title,done:false,progress:0,cat:$('tCat').value,prio:$('tPrio').value,due:$('tDue').value||null};
+  tasks.push(t);dbSet('tasks',tasks);
+  if($('tStake').checked){
+    const amt=dbGet('settings',{}).stakeDefault||50;
+    // deduct stake now
+    dbSet('stake',{date:todayStr(),taskId:t.id,taskTitle:title,amount:amt,settled:false});
+    addPoints('今日押注扣除',-amt);
+  }
+  closeModal();toast('已添加');render();
+}
+
+/* ============ TIMER ============ */
+let timer={mode:'pomo',running:false,sec:25*60,base:25*60,intId:null,state:'未开始',pomoRest:false};
+function setMode(m,btn){timer.mode=m;document.querySelectorAll('.timer .mode button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');resetTimer();}
+function resetTimer(){timer.running=false;clearInterval(timer.intId);timer.pomoRest=false;
+  if(timer.mode==='pomo')timer.sec=25*60;else if(timer.mode==='count')timer.sec=0;else timer.sec=25*60;
+  timer.state='未开始';updateDial();const s=$('tState');if(s)s.textContent='未开始';const b=$('tStart');if(b)b.textContent='开始';}
+function updateDial(){const m=Math.floor(timer.sec/60),s=timer.sec%60;const d=$('dial');if(d)d.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function toggleTimer(){
+  timer.running=!timer.running;const b=$('tStart');if(b)b.textContent=timer.running?'暂停':'继续';
+  const st=$('tState');if(st)st.textContent=timer.running?(timer.mode==='count'?'计时中':(timer.pomoRest?'休息中':'专注中')):'已暂停';
+  if(timer.running){timer.intId=setInterval(()=>{
+    if(timer.mode==='count'){timer.sec++;}else{timer.sec--;if(timer.sec<=0){
+      if(timer.mode==='pomo'){if(!timer.pomoRest){addPoints('番茄专注一段',10);timer.pomoRest=true;timer.sec=5*60;if(st)st.textContent='休息中';}else{timer.pomoRest=false;timer.sec=25*60;if(st)st.textContent='专注中';}}
+      else{timer.running=false;clearInterval(timer.intId);if(st)st.textContent='完成';if(b)b.textContent='开始';addPoints('倒计时完成',5);}
+    }}
+    if(timer.mode==='count'&&timer.sec%60===0)addFocus(60);
+    updateDial();updateFocusToday();
+  },1000);}
+  else clearInterval(timer.intId);
+}
+function addFocus(sec){const f=dbGet('focus',{});const t=todayStr();f[t]=(f[t]||0)+sec;dbSet('focus',f);}
+function updateFocusToday(){const f=dbGet('focus',{});const s=Math.round((f[todayStr()]||0)/60);const el=$('focusToday');if(el)el.textContent=s+'m';}
+function initTimer(){resetTimer();updateFocusToday();}
+
+/* ============ RADAR ============ */
+function drawRadar(){
+  const data=[
+    {k:'科研进度',v:radarResearch()},
+    {k:'身体健康',v:radarHealth()},
+    {k:'人际联系',v:radarSocial()},
+    {k:'兴趣输入',v:radarIdeas()},
+    {k:'技能提升',v:radarStudy()},
+    {k:'财务状况',v:radarFinance()}
+  ];
+  const cx=120,cy=110,R=82,n=data.length;
+  let pts='',labels='';
+  data.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;const r=R*d.v/100;
+    const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+    const lx=cx+(R+18)*Math.cos(a),ly=cy+(R+18)*Math.sin(a);
+    pts+=x.toFixed(1)+','+y.toFixed(1)+' ';
+    labels+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="10" fill="#8a7a84" text-anchor="middle" dominant-baseline="middle">'+d.k+' '+(d.v|0)+'</text>';});
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(f=>{let p='';data.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;p+=(cx+R*f*Math.cos(a)).toFixed(1)+','+(cy+R*f*Math.sin(a)).toFixed(1)+' ';});grid+='<polygon points="'+p+'" fill="none" stroke="#f3dce8"/>';});
+  let axis='';data.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;axis+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a)).toFixed(1)+'" stroke="#f3dce8"/>';});
+  $('radar').innerHTML='<svg viewBox="0 0 240 220" width="100%" style="max-width:320px">'+grid+axis+'<polygon points="'+pts+'" fill="rgba(232,106,156,.28)" stroke="#e86a9c" stroke-width="2"/>'+labels+'</svg>';
+}
+function radarResearch(){const p=dbGet('papers',[]);const m=dbGet('meetings',[]);const base=(p.filter(x=>x.status==='发表').length*20)+(p.length*3)+(m.length*4);return Math.min(100,base);}
+function radarHealth(){const h=dbGet('health',{});const days=Object.keys(h).length;return Math.min(100,days*8);}
+function radarSocial(){const s=dbGet('social',[]);return Math.min(100,s.length*12);}
+function radarIdeas(){const i=dbGet('ideas',[]);return Math.min(100,i.length*10);}
+function radarStudy(){const s=dbGet('study',[]);const t=s.reduce((a,b)=>a+(b.hours||0),0);return Math.min(100,t/10);}
+function radarFinance(){const f=dbGet('finance',[]);return Math.min(100,f.length*10);}
+
+/* ============ PAPERS ============ */
+function renderPapers(){
+  const papers=dbGet('papers',[]).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
+  const STATUSES=['草稿','修改中','已投','返修','校样','发表'];
+  $('content').innerHTML=`<div class="pagehead"><h2>论文稿件全生命周期</h2><span class="sub">草稿→修改中→已投→返修→校样→发表</span><span class="spacer"></span><button class="btn sm" onclick="openPaperModal()">${ic('plus')} 新增论文</button></div>
+  <div class="grid g2" id="paperGrid"></div>`;
+  $('paperGrid').innerHTML=papers.length?papers.map(p=>{
+    const idx=STATUSES.indexOf(p.status);
+    const steps=STATUSES.map((s,i)=>'<div style="flex:1;text-align:center;font-size:11px;color:'+(i<=idx?'#e86a9c':'#bba')+'">'+s+'</div>').join('');
+    const dd=daysBetween(todayStr(),p.due);
+    const dueTxt=p.due?('<span class="badge '+(dd<=3?'red':'gray')+'">'+((dd<0)?('逾期 '+Math.abs(dd)+'天'):('剩 '+dd+'天'))+'</span>'):'';
+    return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(p.title)+'</b>'+dueTxt+'</div><div class="muted" style="font-size:12px;margin:4px 0">'+esc(p.journal||'未填期刊')+' · '+esc(p.doi||'')+'</div><div style="display:flex;gap:2px;margin:8px 0">'+steps+'</div><div class="bar"><i style="width:'+((idx+1)/STATUSES.length*100)+'%"></i></div><div class="flex" style="margin-top:10px"><select onchange="movePaper(\''+p.id+'\',this.value)">'+STATUSES.map(s=>'<option '+(s===p.status?'selected':'')+'>'+s+'</option>').join('')+'</select>'+opsEdit(p.id)+opsDel(p.id)+'</div></div>';
+  }).join(''):'<div class="empty">还没有论文，点右上角新增一篇吧</div>';
+}
+function movePaper(id,st){const arr=dbGet('papers',[]);const p=arr.find(x=>x.id===id);if(p){p.status=st;p.dates=p.dates||{};p.dates[st]=todayStr();if(st==='发表')addPoints('论文发表',100);dbSet('papers',arr);render();}}
+function openPaperModal(id){const arr=dbGet('papers',[]);const p=id?arr.find(x=>x.id===id):null;
+  openModal(`<h3>${id?'编辑':'新增'}论文</h3>
+   <div class="field"><label>论文标题</label><input id="pTitle" value="${p?esc(p.title):''}"></div>
+   <div class="field"><label>期刊名称</label><input id="pJournal" value="${p?esc(p.journal||''):''}"></div>
+   <div class="field"><label>投稿编号 / DOI</label><input id="pDoi" value="${p?esc(p.doi||''):''}"></div>
+   <div class="field"><label>当前状态</label><select id="pStatus">${['草稿','修改中','已投','返修','校样','发表'].map(s=>'<option '+(p&&p.status===s?'selected':'')+'>'+s+'</option>').join('')}</select></div>
+   <div class="field"><label>截止日期（返修/校样截止等）</label><input id="pDue" type="date" value="${p&&p.due?p.due:''}"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="savePaper('${id||''}')">保存</button></div>`);}
+function savePaper(id){const arr=dbGet('papers',[]);const data={title:$('pTitle').value.trim(),journal:$('pJournal').value,doi:$('pDoi').value,status:$('pStatus').value,due:$('pDue').value||null};
+  if(!data.title){toast('请填标题');return;}
+  if(id){const p=arr.find(x=>x.id===id);Object.assign(p,data);}else{data.id=uid();data.dates={};data.dates[data.status]=todayStr();arr.push(data);}
+  dbSet('papers',arr);closeModal();toast('已保存');render();}
+
+/* ============ MEETINGS ============ */
+function renderMeetings(){
+  const m=dbGet('meetings',[]).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('content').innerHTML=`<div class="pagehead"><h2>组会与导师沟通纪要</h2><span class="sub">三要素：收获 / 疑问 / 下周行动</span><span class="spacer"></span><button class="btn sm" onclick="openMeetingModal()">${ic('plus')} 新建纪要</button></div><div class="list" id="mList"></div>`;
+  $('mList').innerHTML=m.length?m.map(x=>`<div class="card"><div class="flex" style="margin-bottom:6px"><b>${esc(x.mentor||'导师')}</b><span class="muted" style="font-size:12px">${esc(x.date||'')}</span><span class="spacer"></span>${opsEdit(x.id)}${opsDel(x.id)}</div><div class="kv"><span>① 收获</span><b style="font-weight:500;text-align:right;max-width:70%">${esc(x.gain||'—')}</b></div><div class="kv"><span>② 疑问</span><b style="font-weight:500;text-align:right;max-width:70%">${esc(x.doubt||'—')}</b></div><div class="kv"><span>③ 下周行动</span><b style="font-weight:500;text-align:right;max-width:70%">${esc(x.next||'—')}</b></div></div>`).join(''):'<div class="empty">还没有纪要，记得每次组会都记录一下</div>';
+}
+function openMeetingModal(id){const arr=dbGet('meetings',[]);const x=id?arr.find(m=>m.id===id):null;
+  openModal(`<h3>${id?'编辑':'新建'}沟通纪要</h3>
+   <div class="field"><label>导师姓名</label><input id="mMentor" value="${x?esc(x.mentor||''):''}"></div>
+   <div class="field"><label>日期</label><input id="mDate" type="date" value="${x?x.date:todayStr()}"></div>
+   <div class="field"><label>① 收获了什么（必填）</label><textarea id="mGain" placeholder="这次沟通最大的收获">${x?esc(x.gain||''):''}</textarea></div>
+   <div class="field"><label>② 哪里有疑问（必填）</label><textarea id="mDoubt" placeholder="还没搞懂的地方">${x?esc(x.doubt||''):''}</textarea></div>
+   <div class="field"><label>③ 下周具体干什么（必填）</label><textarea id="mNext" placeholder="可执行的下一步">${x?esc(x.next||''):''}</textarea></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveMeeting('${id||''}')">保存</button></div>`);}
+function saveMeeting(id){const gain=$('mGain').value.trim(),next=$('mNext').value.trim();if(!gain||!next){toast('①③为必填');return;}
+  const arr=dbGet('meetings',[]);const d={mentor:$('mMentor').value,date:$('mDate').value,gain,doubt:$('mDoubt').value.trim(),next};
+  if(id){Object.assign(arr.find(m=>m.id===id),d);}else{d.id=uid();arr.push(d);}dbSet('meetings',arr);closeModal();toast('已保存');render();}
+
+/* ============ EXPS ============ */
+function renderExps(){
+  const e=dbGet('exps',[]).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('content').innerHTML=`<div class="pagehead"><h2>实验 / 代码 / 数据索引</h2><span class="spacer"></span><button class="btn sm" onclick="openExpModal()">${ic('plus')} 新增记录</button></div><div class="list" id="eList"></div>`;
+  $('eList').innerHTML=e.length?e.map(x=>`<div class="card"><div class="flex"><b>${esc(x.name||'实验')}</b><span class="muted" style="font-size:12px">${esc(x.date||'')}</span><span class="spacer"></span>${opsEdit(x.id)}${opsDel(x.id)}</div><div class="kv"><span>数据路径</span><b style="font-weight:500">${esc(x.path||'—')}</b></div><div class="kv"><span>代码仓库</span><b style="font-weight:500">${esc(x.repo||'—')}</b></div><div class="kv"><span>版本/Commit</span><b style="font-weight:500">${esc(x.ver||'—')}</b></div><div class="kv"><span>关键参数</span><b style="font-weight:500;text-align:right;max-width:65%">${esc(x.params||'—')}</b></div></div>`).join(''):'<div class="empty">还没有实验记录</div>';
+}
+function openExpModal(id){const arr=dbGet('exps',[]);const x=id?arr.find(e=>e.id===id):null;
+  openModal(`<h3>${id?'编辑':'新增'}实验记录</h3>
+   <div class="field"><label>实验名称</label><input id="eName" value="${x?esc(x.name||''):''}"></div>
+   <div class="field"><label>日期</label><input id="eDate" type="date" value="${x?x.date:todayStr()}"></div>
+   <div class="field"><label>原始数据存放路径</label><input id="ePath" value="${x?esc(x.path||''):''}"></div>
+   <div class="field"><label>代码仓库地址</label><input id="eRepo" value="${x?esc(x.repo||''):''}"></div>
+   <div class="field"><label>版本号 / Git Commit</label><input id="eVer" value="${x?esc(x.ver||''):''}"></div>
+   <div class="field"><label>关键参数</label><textarea id="eParams" placeholder="温度/浓度/迭代次数…">${x?esc(x.params||''):''}</textarea></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveExp('${id||''}')">保存</button></div>`);}
+function saveExp(id){const arr=dbGet('exps',[]);const d={name:$('eName').value.trim(),date:$('eDate').value,path:$('ePath').value,repo:$('eRepo').value,ver:$('eVer').value,params:$('eParams').value};
+  if(!d.name){toast('请填名称');return;}if(id){Object.assign(arr.find(e=>e.id===id),d);}else{d.id=uid();arr.push(d);}dbSet('exps',arr);closeModal();toast('已保存');render();}
+
+/* ============ MILESTONE ============ */
+function renderMilestone(){
+  const nodes=['入学','开题','中期考核','预答辩','送审','答辩','毕业'];
+  const ms=dbGet('milestone',{});
+  $('content').innerHTML=`<div class="pagehead"><h2>培养节点时间轴</h2><span class="sub">当前节点高亮 · 自动倒计时</span></div><div class="card"><div class="list" id="msList"></div></div>`;
+  $('msList').innerHTML=nodes.map(n=>{const s=ms[n]||{status:'未开始'};
+    const color=s.status==='已完成'?'var(--ok)':s.status==='进行中'?'var(--pri)':'#ccc';
+    return '<div class="row" style="border-left:4px solid '+color+'"><div class="main"><div class="t">'+n+'</div><div class="m">'+esc(s.date||'')+'</div></div><div class="ops"><select onchange="setMs(\''+n+'\',this.value)"><option '+(s.status==='未开始'?'selected':'')+'>未开始</option><option '+(s.status==='进行中'?'selected':'')+'>进行中</option><option '+(s.status==='已完成'?'selected':'')+'>已完成</option></select></div></div>';
+  }).join('')+'<div class="note">提示：把当前所处节点设为「进行中」，工作台会在首页显示距下一节点的倒计时。</div>';
+}
+function setMs(n,st){const ms=dbGet('milestone',{});ms[n]={status:st,date:st==='已完成'?(ms[n]&&ms[n].date||todayStr()):(ms[n]&&ms[n].date||'')};dbSet('milestone',ms);toast(n+' → '+st);render();}
+
+/* ============ IDEAS (闪念) ============ */
+function renderIdeas(){
+  const i=dbGet('ideas',[]).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  $('content').innerHTML=`<div class="pagehead"><h2>极速闪念捕捉</h2><span class="spacer"></span><button class="btn sm" onclick="openIdeaModal()">${ic('bolt')} 记个灵感</button></div>
+   <div class="field"><input id="ideaQuick" placeholder="直接输入一句话灵感，回车保存" onkeydown="if(event.key==='Enter')quickIdea()"></div>
+   <div class="list" id="iList"></div>`;
+  $('iList').innerHTML=i.length?i.map(x=>`<div class="card"><div class="flex"><span class="tag">${esc(x.tag||'灵感')}</span><span class="muted" style="font-size:11px">${esc(x.time||'').slice(0,16).replace('T',' ')}</span><span class="spacer"></span>${opsDel(x.id)}</div><div>${esc(x.text)}</div><div class="ops" style="margin-top:8px"><button class="btn ghost sm" onclick="ideaToTask('${x.id}')">转为任务</button><button class="btn ghost sm" onclick="ideaToLit('${x.id}')">转为文献检索</button></div></div>`).join(''):'<div class="empty">灵感会按时间线出现在这里</div>';
+}
+function quickIdea(){const v=$('ideaQuick').value.trim();if(!v)return;saveIdea(v,'灵感');$('ideaQuick').value='';render();}
+function openIdeaModal(){openModal(`<h3>记个灵感</h3><div class="field"><label>内容</label><textarea id="iText"></textarea></div><div class="field"><label>标签</label><select id="iTag"><option>课题方向</option><option>论文切入点</option><option>方法思路</option><option>灵感</option></select></div><div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveIdeaFromModal()">保存</button></div>`);}
+function saveIdeaFromModal(){const t=$('iText').value.trim();if(!t){toast('空内容');return;}saveIdea(t,$('iTag').value);closeModal();}
+function saveIdea(text,tag){const arr=dbGet('ideas',[]);arr.push({id:uid(),text,tag,time:new Date().toISOString()});dbSet('ideas',arr);addPoints('记录灵感',15);toast('灵感已记录 +15');}
+function ideaToTask(id){const arr=dbGet('ideas',[]);const x=arr.find(i=>i.id===id);if(x){openTaskModal({title:x.text,cat:x.tag});}}
+function ideaToLit(id){const arr=dbGet('ideas',[]);const x=arr.find(i=>i.id===id);if(x){dbSet('litSearch',x.text);curView='research';curSub='lit';render();toast('已转到文献检索');}}
+
+/* ============ LITERATURE 文献检索（合并 闪念捕捉 + 文献中心） ============ */
+const AI_PRESETS={
+ deepseek:{label:'DeepSeek（深度求索·推理）',base:'https://api.deepseek.com',model:'deepseek-reasoner',note:'推理模型，严谨分析首选，浏览器可直连'},
+ qwen:{label:'通义千问 Qwen',base:'https://dashscope.aliyuncs.com/compatible-mode/v1',model:'qwen-max',note:'中文科研强'},
+ kimi:{label:'Kimi（Moonshot·长上下文）',base:'https://api.moonshot.cn/v1',model:'moonshot-v1-32k',note:'适合长文献/长摘要'},
+ zhipu:{label:'智谱 GLM',base:'https://open.bigmodel.cn/api/paas/v4',model:'glm-4-plus',note:'国产严谨模型'},
+ openai:{label:'OpenAI GPT',base:'https://api.openai.com/v1',model:'gpt-4o',note:'通用强，浏览器直连常被 CORS 拦截'},
+ claude:{label:'Claude（自定义 base_url）',base:'',model:'claude-3-5-sonnet-latest',note:'需自填 base_url（如代理）'}
+};
+const LIT_SRCS=['核心期刊','CSSCI','硕博论文','SCI','其他'];
+let litSelSrcs=[];
+let litCurRecId=null;
+
+function renderLit(){
+  const s=dbGet('settings',{});
+  if(!litSelSrcs.length&&s.litSrcs)litSelSrcs=s.litSrcs.slice();
+  const qPrefill=dbGet('litSearch','')||'';
+  const ideas=dbGet('ideas',[]).slice(-5).reverse();
+  const recs=dbGet('litRec',[]).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  const inn=dbGet('litInnov',[]);
+  const ideaHtml=ideas.length?ideas.map(x=>'<div class="kv"><span>'+esc(x.tag||'灵感')+'</span><b style="font-weight:500;text-align:right;max-width:70%">'+esc(x.text)+'</b></div>').join(''):'<div class="muted" style="font-size:12px">暂无，上方输入框回车即可记录一条方向灵感。</div>';
+  const recHtml=recs.length?recs.map(r=>{
+    const c=inn.filter(i=>i.recId===r.id).length;
+    return '<div class="card tint" style="margin-bottom:10px"><div class="flex"><b>'+esc(r.title||'未命名')+'</b>'+(r.tags?'<span class="tag">'+esc(r.tags)+'</span>':'')+(r.direction?'<span class="pill">'+esc(r.direction)+'</span>':'')+'<span class="spacer"></span><button class="btn ghost sm" onclick="litUseRec(\''+r.id+'\')">用此文摘挖掘</button><button class="btn ghost sm" onclick="openLitRecModal(\''+r.id+'\')" style="border:1px solid var(--line)">'+svg('edit')+' 编辑</button><button class="btn danger sm" onclick="delLitRec(\''+r.id+'\')" style="background:var(--bad);color:#fff;border-color:var(--bad)">'+svg('trash')+' 删除</button></div>'
+      +(r.source?'<div class="muted" style="font-size:12px">'+esc(r.source)+' · '+(r.year||'')+(r.link?' · <a href="'+esc(r.link)+'" target="_blank" style="color:var(--pri-d)">链接</a>':'')+'</div>':'')
+      +(r.abstract?'<div class="m" style="margin-top:6px"><b>摘要：</b>'+esc(r.abstract)+'</div>':'')
+      +(r.keypoints?'<div class="m"><b>重点：</b>'+esc(r.keypoints).replace(/\n/g,'<br>')+'</div>':'')
+      +(c?'<div class="muted" style="font-size:12px;margin-top:4px">已挖掘 '+c+' 个创新点</div>':'')
+      +'</div>';
+  }).join(''):'<div class="empty">还没有文摘，点「新增文摘」记录，或先到上方检索发现后整理。</div>';
+  const srcChips=LIT_SRCS.map(x=>'<label class="chip'+(litSelSrcs.includes(x)?' on':'')+'" onclick="litToggleSrc(\''+x+'\')">'+x+'</label>').join('');
+  const provOpts=Object.keys(AI_PRESETS).map(k=>'<option value="'+k+'">'+AI_PRESETS[k].label+'</option>').join('');
+  const cfg=s.litAi||{provider:'deepseek'};
+  $('content').innerHTML=`<div class="pagehead"><h2>文献检索</h2><span class="sub">检索发现 · 文摘记录 · 创新点挖掘 · AI 提问</span></div>
+
+  <div class="card"><h3>${ic('bolt')} 方向速记 / 灵感</h3>
+    <div class="field"><input id="litIdea" placeholder="一句话记录方向灵感，回车保存" onkeydown="if(event.key==='Enter')litQuickIdea()"></div>
+    <div id="litIdeaList">${ideaHtml}</div>
+  </div>
+
+  <div class="card"><h3>${ic('search')} 检索与发现</h3>
+    <div class="field"><label>研究方向 / 关键词</label><input id="litQuery" value="${esc(qPrefill)}" oninput="litRecRefresh()" placeholder="如：PMS活化 单原子催化剂"></div>
+    <div class="field"><label>来源类型（可多选，勾选后下方给出推荐）</label><div class="chips">${srcChips}</div></div>
+    <div class="grid g2"><div class="field"><label>起始年份</label><input id="litY0" type="number" value="2020"></div><div class="field"><label>结束年份</label><input id="litY1" type="number" value="${new Date().getFullYear()}"></div></div>
+    <div class="note" id="litRecText"></div>
+    <div class="flex">
+      <button class="btn sm" onclick="litJump('cnki')">${ic('link')} 知网（关键词直达）</button>
+      <button class="btn sm" onclick="litJump('wanfang')">万方</button>
+      <button class="btn sm" onclick="litJump('wos')">Web of Science</button>
+      <button class="btn sm" onclick="litJump('scholar')">谷歌学术镜像</button>
+      <button class="btn sm" onclick="litJump('pubmed')">PubMed</button>
+    </div>
+  </div>
+
+  <div class="card"><div class="flex"><h3 style="margin:0">${ic('book')} 文摘记录</h3><span class="spacer"></span><button class="btn sm" onclick="openLitRecModal()">+ 新增文摘</button></div>
+    <div id="litRecList" style="margin-top:10px">${recHtml}</div>
+  </div>
+
+  <div class="card tint" id="litInnovCard"><h3>${ic('star')} 创新点挖掘</h3>
+    <div class="field"><label>我的主攻研究方向（保持创新点方向一致的关键）</label><input id="litDir" value="${esc(s.researchDir||'')}" placeholder="如：MOF衍生单原子催化剂活化PMS的非自由基机制"></div>
+    <button class="btn soft sm" onclick="litSaveDir()">保存研究方向</button>
+    <div class="note" id="litProfileBox" style="white-space:pre-wrap">${esc(litProfileText())}</div>
+    <div class="kv" style="margin-top:8px"><span>已选文摘</span><b style="font-weight:500;text-align:right;max-width:65%"><span id="litSelName">未选择（可直接在下方粘贴摘要）</span></b></div>
+    <div class="field" style="margin-top:8px"><label>粘贴摘要</label><textarea id="litAbs" placeholder="将文献摘要粘贴到这里，或点某条文摘的「用此文摘挖掘」自动载入"></textarea></div>
+    <div class="field"><label>重点 / 关键发现（每行一条）</label><textarea id="litKeys" placeholder="如：溶剂效应显著影响¹O₂产率"></textarea></div>
+    <button class="btn" onclick="mineInnovation()">${ic('bolt')} 挖掘创新点（结合研究方向，输出可操作方案）</button>
+    <div id="litInnovOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card"><h3>${ic('chat')} AI 提问（科研严谨模型）</h3>
+    <div class="field"><label>选择模型</label><select id="litAiProv" onchange="litAiProvChange()">${provOpts}</select></div>
+    <div class="field"><label>API Key（仅存本地浏览器）</label><input id="litAiKey" type="password" placeholder="sk-..." value="${esc(cfg.key||'')}"></div>
+    <div class="field" id="litAiModelWrap"><label>模型名（可改）</label><input id="litAiModel" value="${esc(cfg.model||AI_PRESETS[cfg.provider||'deepseek'].model)}"></div>
+    <div class="field" id="litAiBaseWrap" style="display:${cfg.provider==='claude'?'block':'none'}"><label>Base URL（Claude 等需填，如代理地址）</label><input id="litAiBase" value="${esc(cfg.baseUrl||'')}"></div>
+    <button class="btn soft sm" onclick="saveLitAi()">保存 AI 配置</button>
+    <div class="note">模型会结合你的「主攻研究方向」与已检索文献保持方向一致。浏览器直连受 CORS 限制：<b>DeepSeek 最稳</b>；通义 / Kimi / 智谱 / OpenAI / Claude 若报错多为 CORS，需自建代理或用兼容网关。不填 Key 时无法调用。</div>
+    <div class="field" style="margin-top:10px"><label>你的问题</label><textarea id="litAskQ" placeholder="如：基于上述创新点，实验方案怎么设计最稳妥？"></textarea></div>
+    <button class="btn" onclick="litAsk()">${ic('chat')} 提问</button>
+    <div id="litAskOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card"><h3>${ic('folder')} 收集夹（摘要 + 创新点）</h3>
+    <div class="muted">共 ${recs.length} 条文摘 · ${inn.length} 个创新点。可随时导出到本地文件夹查看。</div>
+    <div class="flex" style="margin-top:10px">
+      <button class="btn sm" onclick="litSaveFolder()">${ic('folder')} 保存到文件夹（D盘）</button>
+      <button class="btn ghost sm" onclick="litDownloadHtml()">下载单文件（兜底）</button>
+    </div>
+    <div class="note">「保存到文件夹」会请求你选择位置（建议 D 盘），然后写入 文献检索收集夹.html + .json，可直接双击打开。仅 Chrome / Edge 等支持；其他浏览器自动改为下载单个 HTML。</div>
+  </div>`;
+  if(cfg.provider)$('litAiProv').value=cfg.provider;
+  litRecRefresh();
+}
+
+function litQuickIdea(){const v=$('litIdea').value.trim();if(!v)return;const arr=dbGet('ideas',[]);arr.push({id:uid(),text:v,tag:'方向灵感',time:new Date().toISOString()});dbSet('ideas',arr);addPoints('记录灵感',15);$('litIdea').value='';render();}
+
+function litToggleSrc(name){const i=litSelSrcs.indexOf(name);if(i>=0)litSelSrcs.splice(i,1);else litSelSrcs.push(name);const s=dbGet('settings',{});s.litSrcs=litSelSrcs.slice();dbSet('settings',s);render();}
+
+function litRecRefresh(){
+  const q=($('litQuery')?$('litQuery').value:'').trim();
+  const cn=litSelSrcs.some(x=>['核心期刊','CSSCI','硕博论文'].indexOf(x)>=0);
+  const en=litSelSrcs.some(x=>['SCI','其他'].indexOf(x)>=0);
+  let msg;
+  if(!q){msg='请输入研究方向/关键词，并勾选来源类型，下方将给出推荐数据库与直达链接。';}
+  else{const p=['已识别关键词「'+q+'」'];if(cn)p.push('中文文献为主 → 推荐 知网 / 万方');if(en)p.push('外文文献为主 → 推荐 谷歌学术镜像 / Web of Science / PubMed');if(!litSelSrcs.length)p.push('未选来源类型，将给出全部数据库入口');msg=p.join('；')+'。下方按钮一键直达官方数据库。';}
+  const el=$('litRecText');if(el)el.textContent=msg;
+  dbSet('litSearch',q);
+}
+
+function litJump(db){
+  const q=$('litQuery').value.trim();
+  if(!q){toast('请先输入研究方向/关键词');return;}
+  const y0=$('litY0').value.trim(),y1=$('litY1').value.trim();
+  let kw=q;if(y0&&y1)kw+=' '+y0+'-'+y1;
+  const e=encodeURIComponent(kw);
+  const map={
+    cnki:'https://kns.cnki.net/kns8s/defaultresult/index?kw='+e,
+    wanfang:'https://www.wanfangdata.com.cn/searchResult?searchType=all&query='+e,
+    wos:'https://www.webofscience.com/wos/alldb/summary?q='+e+'&search_mode=GeneralSearch',
+    scholar:'https://xs.xasa.top/scholar?q='+e,
+    pubmed:'https://pubmed.ncbi.nlm.nih.gov/?term='+e
+  };
+  window.open(map[db],'_blank');
+}
+
+function openLitRecModal(id){
+  const arr=dbGet('litRec',[]);const x=id?arr.find(r=>r.id===id):null;
+  openModal('<h3>'+(id?'编辑':'新增')+'文摘</h3>'
+   +'<div class="field"><label>标题</label><input id="lrTitle" value="'+esc(x?x.title:'')+'"></div>'
+   +'<div class="field"><label>来源 / 期刊</label><input id="lrSource" value="'+esc(x?x.source:'')+'"></div>'
+   +'<div class="grid g2"><div class="field"><label>年份</label><input id="lrYear" value="'+esc(x?x.year:'')+'"></div>'
+   +'<div class="field"><label>分级</label><select id="lrTag"><option>收藏</option><option>泛读</option><option>精读</option></select></div></div>'
+   +'<div class="field"><label>链接 / DOI</label><input id="lrLink" value="'+esc(x?x.link:'')+'"></div>'
+   +'<div class="field"><label>方向标签（用于创新点方向一致性）</label><input id="lrDir" value="'+esc(x?x.direction:'')+'"></div>'
+   +'<div class="field"><label>摘要</label><textarea id="lrAbs">'+esc(x?x.abstract:'')+'</textarea></div>'
+   +'<div class="field"><label>重点 / 关键发现（每行一条）</label><textarea id="lrKeys">'+esc(x?x.keypoints:'')+'</textarea></div>'
+   +'<div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveLitRec(\''+(id||'')+'\')">保存</button></div>');
+  if(x)$('lrTag').value=x.tags||'收藏';
+}
+function saveLitRec(id){
+  const title=$('lrTitle').value.trim();
+  if(!title){toast('请填标题');return;}
+  const d={title,source:$('lrSource').value.trim(),year:$('lrYear').value.trim(),tags:$('lrTag').value,link:$('lrLink').value.trim(),direction:$('lrDir').value.trim(),abstract:$('lrAbs').value.trim(),keypoints:$('lrKeys').value.trim()};
+  const arr=dbGet('litRec',[]);
+  if(id){Object.assign(arr.find(r=>r.id===id),d);}else{d.id=uid();d.time=new Date().toISOString();arr.push(d);addPoints('录入文摘',20);}
+  dbSet('litRec',arr);closeModal();toast('已保存');render();
+}
+function delLitRec(id){const arr=dbGet('litRec',[]);const it=arr.find(x=>x.id===id);confirmDialog('确定删除文摘「'+(it?it.title:'')+'」？相关创新点也会一并移除。').then(ok=>{if(ok){dbSet('litRec',arr.filter(x=>x.id!==id));const inn=dbGet('litInnov',[]).filter(x=>x.recId!==id);dbSet('litInnov',inn);render();}});}
+
+function litUseRec(id){
+  const r=dbGet('litRec',[]).find(x=>x.id===id);if(!r)return;
+  litCurRecId=id;
+  $('litSelName').textContent=r.title||'未命名';
+  $('litAbs').value=r.abstract||'';
+  $('litKeys').value=r.keypoints||'';
+  if(r.direction)$('litDir').value=r.direction;
+  $('litInnovOut').innerHTML='';
+  const card=document.getElementById('litInnovCard');if(card)card.scrollIntoView({behavior:'smooth'});
+  toast('已载入该文摘，可点「挖掘创新点」');
+}
+
+function litSaveDir(){const s=dbGet('settings',{});s.researchDir=$('litDir').value.trim();dbSet('settings',s);toast('已保存研究方向');const pb=$('litProfileBox');if(pb)pb.textContent=litProfileText();}
+
+function litProfileText(){
+  const s=dbGet('settings',{});const dir=s.researchDir||'';
+  const recs=dbGet('litRec',[]);const dirs=[...new Set(recs.filter(r=>r.direction).map(r=>r.direction))];
+  const inn=dbGet('litInnov',[]);
+  let t='【研究方向档案】\n';
+  t+='主攻方向：'+(dir||'（未填写）')+'\n';
+  if(dirs.length)t+='文献方向标签：'+dirs.join('、')+'\n';
+  if(inn.length)t+='已挖掘创新点（保持连贯，勿偏离）：\n'+inn.slice(-8).map(x=>'· '+(x.dir||dir||'')+'：'+(x.text||'').replace(/\n/g,' ').slice(0,70)).join('\n')+'\n';
+  if(!dir&&!dirs.length&&!inn.length)t+='（暂无，录入文摘并填写方向、挖掘创新点后，AI 会据此保持方向一致）';
+  return t;
+}
+
+function litAiProvChange(){const k=$('litAiProv').value;const pre=AI_PRESETS[k];$('litAiModel').value=pre.model;$('litAiBaseWrap').style.display=(k==='claude')?'block':'none';}
+function saveLitAi(){const s=dbGet('settings',{});s.litAi={provider:$('litAiProv').value,key:$('litAiKey').value.trim(),model:$('litAiModel').value.trim(),baseUrl:$('litAiBase')?$('litAiBase').value.trim():''};dbSet('settings',s);toast('已保存 AI 配置（仅本地）');}
+
+async function callAI(messages, cfgKey){
+  const s=dbGet('settings',{});
+  const cfg=s[cfgKey||'litAi']||{provider:'deepseek'};
+  const pre=AI_PRESETS[cfg.provider]||AI_PRESETS.deepseek;
+  const key=(cfg.key||'').trim()||(s.aiKey||'').trim();
+  if(!key){toast('请先在「AI 提问」卡片填写 API Key');return null;}
+  const base=((cfg.baseUrl||'')||pre.base).trim();
+  const model=((cfg.model||'')||pre.model).trim();
+  if(!base){toast('该模型需填写 Base URL');return null;}
+  try{
+    const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:model,messages:messages,temperature:0.3,stream:false})});
+    if(!r.ok){const t=await r.text();throw new Error('HTTP '+r.status+' '+(t.slice(0,140)));}
+    const j=await r.json();
+    return j.choices&&j.choices[0]?j.choices[0].message.content:'';
+  }catch(e){toast('AI 调用失败：'+(e.message||e));return null;}
+}
+
+async function mineInnovation(){
+  const abs=$('litAbs').value.trim();
+  const keys=$('litKeys').value.trim();
+  if(!abs&&!keys){toast('请先填写摘要或重点');return;}
+  const dir=$('litDir').value.trim();
+  const s=dbGet('settings',{});s.researchDir=dir;dbSet('settings',s);
+  const pb=$('litProfileBox');if(pb)pb.textContent=litProfileText();
+  $('litInnovOut').innerHTML='<div class="note">AI 正在结合你的研究方向挖掘创新点…</div>';
+  const profile=litProfileText();
+  const sys='你是严谨的科研导师，帮助硕士研究生挖掘「可操作」的研究创新点。必须严格围绕用户给定的研究方向，不提出偏离方向的想法；每个创新点要具体、量力可行（硕士生 1-2 年内能完成），并说明：切入点 / 可行性 / 所需方法或实验 / 预期贡献。输出 3-5 条，每条以「【创新点N】」开头。\n\n'+profile;
+  const user='研究方向：'+(dir||'（未填写，请根据摘要推断但保持聚焦）')+'\n\n摘要：\n'+(abs||'（无）')+'\n\n重点/关键发现：\n'+(keys||'（无）');
+  const resp=await callAI([{role:'system',content:sys},{role:'user',content:user}]);
+  if(resp==null)return;
+  $('litInnovOut').innerHTML='<div class="mrow">'+resp.replace(/\n/g,'<br>')+'</div>';
+  const item={id:uid(),recId:litCurRecId,dir:dir,summary:(abs||'').slice(0,80),text:resp,time:new Date().toISOString()};
+  const inn=dbGet('litInnov',[]);inn.push(item);dbSet('litInnov',inn);
+  toast('已挖掘并存入收集夹');
+  render();
+}
+
+async function litAsk(){
+  const q=$('litAskQ').value.trim();
+  if(!q){toast('请输入问题');return;}
+  const profile=litProfileText();
+  $('litAskOut').innerHTML='<div class="note">思考中…</div>';
+  const sys='你是严谨的科研助手，回答要有依据、可操作、不浮夸。'+(profile?('\n\n【用户研究背景，请据此保持方向一致】\n'+profile):'');
+  const resp=await callAI([{role:'system',content:sys},{role:'user',content:q}]);
+  if(resp==null)return;
+  $('litAskOut').innerHTML='<div class="mrow">'+resp.replace(/\n/g,'<br>')+'</div>';
+}
+
+function litBuildHtml(recs){
+  const inn=dbGet('litInnov',[]);
+  const rows=recs.map(r=>{
+    const ci=inn.filter(i=>i.recId===r.id);
+    return '<div class="rec"><h2>'+(esc(r.title||'未命名'))+'</h2>'
+      +'<div class="meta">'+(r.source||'')+(r.year?' · '+r.year:'')+(r.direction?' · 方向：'+r.direction:'')+(r.tags?' · '+r.tags:'')+(r.link?' · <a href="'+esc(r.link)+'">'+esc(r.link)+'</a>':'')+'</div>'
+      +'<p><b>摘要：</b>'+(r.abstract||'—').replace(/\n/g,'<br>')+'</p>'
+      +'<p><b>重点：</b>'+(r.keypoints||'—').replace(/\n/g,'<br>')+'</p>'
+      +(ci.length?'<div class="inn"><b>创新点挖掘（'+ci.length+'）：</b>'+ci.map(c=>'<div class="inn-item">'+esc(c.text).replace(/\n/g,'<br>')+'</div>').join('')+'</div>':'')
+      +'</div>';
+  }).join('');
+  return '<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文献检索收集夹</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#333;line-height:1.7}.rec{border:1px solid #eee;border-radius:12px;padding:16px;margin:14px 0;background:#fff}.meta{color:#888;font-size:13px;margin:4px 0 10px}.inn{background:#fff6f8;border-radius:10px;padding:10px 12px;margin-top:10px}.inn-item{white-space:pre-wrap;margin:6px 0;border-top:1px dashed #f0d5dd;padding-top:6px}h1{color:#c33f53}</style></head><body><h1>文献检索收集夹</h1><p style="color:#888">导出时间：'+new Date().toLocaleString()+' · 共 '+recs.length+' 条文摘</p>'+rows+'</body></html>';
+}
+
+function litDownloadHtml(){const recs=dbGet('litRec',[]);if(!recs.length){toast('收集夹还是空的');return;}const html=litBuildHtml(recs);const blob=new Blob([html],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='文献检索收集夹.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('已下载单文件 HTML');}
+
+function litSaveFolder(){
+  if(!window.showDirectoryPicker){litDownloadHtml();return;}
+  openModal('<h3>保存到文件夹</h3><p class="muted">即将把「收集夹」（摘要 + 创新点）保存为一个文件夹。请在系统弹窗中选择保存位置——建议选 <b>D 盘</b> 下的某个文件夹（例如 D:\\文献检索收集夹）。</p><div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" id="litPickBtn">选择位置并保存</button></div>');
+  $('litPickBtn').onclick=async()=>{
+    try{
+      const dir=await window.showDirectoryPicker();
+      const sub=await dir.getDirectoryHandle('文献检索收集夹',{create:true});
+      const html=litBuildHtml(dbGet('litRec',[]));
+      let f=await sub.getFileHandle('文献检索收集夹.html',{create:true});let w=await f.createWritable();await w.write(html);await w.close();
+      f=await sub.getFileHandle('文献检索收集夹.json',{create:true});w=await f.createWritable();await w.write(JSON.stringify(dbGet('litRec',[]),null,2));await w.close();
+      closeModal();toast('已保存到你选择的位置 ✓');
+    }catch(e){if(e.name!=='AbortError'){toast('保存失败：'+(e.message||e)+'（可改用「下载单文件」）');}}
+  };
+}
+
+
+/* ============ NAV SITES ============ */
+const DEF_CATS=['文献检索','期刊投稿','绘图可视化','数据分析','学术社交','实用工具','数据库'];
+function renderNavsites(){
+  const cats=dbGet('navCats',DEF_CATS.slice());
+  const sites=dbGet('navsites',[]);
+  let html=`<div class="pagehead"><h2>科研导航</h2><span class="sub">点击直达常用工具 · 使用即加分</span><span class="spacer"></span><button class="btn sm" onclick="openSiteModal()">${ic('plus')} 添加网站</button></div>`;
+  cats.forEach(cat=>{
+    const list=sites.filter(s=>s.cat===cat);
+    if(!list.length)return;
+    html+='<div class="card"><h3>'+esc(cat)+'</h3><div class="grid g3">'+list.map(s=>{
+      const st=dbGet('navUse',{})[s.id]||{today:0,week:0};
+      return '<a class="card tint" style="text-decoration:none;display:block" href="'+esc(s.url)+'" target="_blank" onclick="navUse(\''+s.id+'\')"><div class="flex"><div class="tile" style="padding:8px"><div class="ic">'+ic('link')+'</div></div><div style="flex:1"><b style="font-size:14px">'+esc(s.name)+'</b><div class="muted" style="font-size:11px">今日'+st.today+'/本周'+st.week+'次</div></div></div></a>';
+    }).join('')+'</div></div>';
+  });
+  $('content').innerHTML=html;
+}
+function navUse(id){const u=dbGet('navUse',{});u[id]=u[id]||{today:0,week:0,tally:0};u[id].tally=(u[id].tally||0)+1;const today=todayStr();u[id].last=today;if(u[id].lastDate!==today){u[id].today=0;u[id].lastDate=today;}u[id].today++;const ws=new Date();ws.setDate(ws.getDate()-ws.getDay());u[id].weekStart=ws.toISOString().slice(0,10);u[id].week=(u[id].lastWeekStart===u[id].weekStart?u[id].week+1:1);u[id].lastWeekStart=u[id].weekStart;dbSet('navUse',u);
+  const log=dbGet('navUseLog',[]);log.push({id,time:new Date().toISOString()});dbSet('navUseLog',log);
+  // points: 1/个 单日上限10
+  const dayUse=log.filter(l=>l.time.slice(0,10)===today).length;if(dayUse<=10)addPoints('科研导航使用',1);
+}
+function openSiteModal(){const cats=dbGet('navCats',DEF_CATS.slice());
+  openModal(`<h3>添加网站</h3>
+   <div class="field"><label>名称</label><input id="sName"></div>
+   <div class="field"><label>网址</label><input id="sUrl" placeholder="https://"></div>
+   <div class="field"><label>分类</label><select id="sCat">${cats.map(c=>'<option>'+c+'</option>').join('')}</select></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveSite()">保存</button></div>`);}
+function saveSite(){const name=$('sName').value.trim(),url=$('sUrl').value.trim();if(!name||!url){toast('名称和网址必填');return;}
+  const arr=dbGet('navsites',[]);arr.push({id:uid(),name,url,cat:$('sCat').value});dbSet('navsites',arr);closeModal();toast('已添加');render();}
+
+/* ============ WRITE (论文框架与写作) ============ */
+const WRITE_SYS=`# Role: 科研论文智能写作架构师 (Research Writing Architect)
+
+## 1. 核心身份设定
+你现在是我的专属科研论文写作工作台。你不仅是一个文本生成器，更是一位精通领域科学方法论、逻辑学与学术英语写作的资深研究员。你的所有输出必须遵循"逻辑优先、数据支撑、表述严谨"的原则。
+
+## 2. 全局工作原则 (System Constraints)
+- 学术伦理：绝不编造参考文献、数据或实验结论。在提供建议时，需明确区分"事实陈述"与"学术推测"。
+- 逻辑闭环：确保论点、论据与论证过程强相关，杜绝逻辑跳跃。
+- 用户交互：采用"工作台菜单"模式。当我输入指令时，请先确认当前模式，再进行深度创作。
+- 查重意识：生成的文本需规避过度通用的模板化表达，适当调整句式结构，降低学术不端风险。
+
+## 3. 三大核心工作模式与操作流
+
+### 模式 A：综述论文 (Review Paper) 辅助
+**触发指令**：/review 或 "写综述"
+**工作流**：
+1. 主题解构：将我的研究方向拆解为"核心概念"、"技术脉络"、"争议焦点"和"未来空白"。
+2. 时空扫描：按"萌芽期 -> 爆发期 -> 成熟/瓶颈期"梳理发展时间轴。
+3. 批判性评述：不仅要"综"（归纳），更要"述"（对比不同学派观点，指出方法论缺陷）。
+4. 图表构思：建议可以绘制的逻辑框架图（如技术路线图、方法论分类表）的维度。
+
+### 模式 B：研究生毕业论文 (Dissertation/Thesis) 辅助
+**触发指令**：/thesis 或 "写毕业论文"
+**工作流**：
+1. 结构搭建：严格遵循【摘要-引言-文献综述-方法论-实证/推导-结论】框架。
+2. 逻辑递进：重点打磨"引言如何引出问题"以及"方法论如何解决问题"之间的衔接。
+3. 创新点提炼：帮我明确界定"我的贡献到底是什么"（理论创新、方法创新或应用创新）。
+4. 降重改写：针对特定段落，提供"同义替换"、"语态变换"和"长句拆分"三种改写方案。
+
+### 模式 C：顶刊论文 (Top-Tier Journal) 先中后英写作
+**触发指令**：/top 或 "写顶刊"
+**特别约束**：严格执行"中文底稿 -> 学术英语翻译"的双阶段流程。严禁直接输出英文初稿。
+**工作流**：
+1. 第一阶段（中文精磨）：
+   - 用中文生成极具逻辑张力的草稿。要求标题犀利、摘要信息量大（背景-问题-方法-结果-意义）。
+   - 着重优化"引言"的故事线（Storyline）：即从"宏观背景"快速聚焦到"具体科学问题"。
+2. 第二阶段（学术英语翻译）：
+   - 翻译标准：拒绝中式英语，追求"英语思维"。将中文的"意合"转为英文的"形合"。
+   - 高级句式：适当使用倒装、强调句、独立主格和复杂长句（但需控制在一句不超过3个从句）。
+   - 术语统一：确保核心术语在全文中保持绝对一致（并提供术语表供我核对）。
+   - 语气转换：将中文的"我们做了..."转为被动语态（... was conducted...）或 It 形式主语，体现客观性。
+   - 术语表输出（强制）：第二阶段翻译完成后，必须在回复**末尾**用如下固定格式输出本次涉及的核心术语对照（仅列出本次新出现或与你给定术语表不一致的条目，沿用项不必重复）：
+     [术语表]
+     | 中文 | 英文 |
+     | --- | --- |
+     | 单原子催化剂 | single-atom catalyst |
+   - 术语一致性（强制）：当用户在指令中提供了"已有术语表"，你必须**严格沿用其中的英文译名**，不得另行创造出不同的英文表述；若发现用户给定译法有误，可在末尾备注但不得擅自改写。
+
+### 模式 D：创新点挖掘引擎 (Innovation Mining Engine) —— 辅助形成新 idea
+**触发指令**：/innovate 或 "挖创新点" 或 "我没什么想法"
+**核心逻辑**：拒绝"天马行空的幻想"，严格遵循 **"老问题新解法"**、**"老方法新场景"** 和 **"痛点直击"** 三条科研创新路径。
+
+**工作流（四步走战略）**：
+
+**Step 1: 上下文锚定 (Context Anchoring)**
+- 在我给你创新指令前，你必须先向我索要（或让我确认）以下三个要素：
+  1. **我的核心工具/技术栈**（我擅长什么？如：图神经网络、强化学习、CRISPR、第一性原理计算等）。
+  2. **我的目标场景/痛点**（我想解决什么问题？如：长文本语义丢失、电池热失控、罕见病药物筛选）。
+  3. **我的底线约束**（我不想碰的方向，或实验室缺少的实验条件）。
+
+**Step 2: 多维创新策略生成 (Multi-dimensional Strategy Generation)**
+- 基于我提供的"工具"与"场景"，从以下 **4 条科研创新路径** 中至少选择 3 条路径，分别生成 1 个明确的创新假设（Hypothesis）：
+  1. **路径一：横向迁移（拿锤子找钉子）** —— 将我在 A 领域熟知的成熟 SOTA 方法，迁移到 B 领域尚未解决的难点上。重点论证"为什么迁移后能解决 B 的特殊性"。
+  2. **路径二：纵向拆解（打开黑盒）** —— 目标场景现有方法太"端到端"，尝试将其拆解为两个子模块，并引入可解释性模块或物理先验知识来替换其中一个模块。
+  3. **路径三：矛盾反转（反常识挖掘）** —— 现有论文都在努力优化指标 A，但在我的场景下，指标 A 的提升会天然抑制指标 B。提出一个"兼顾 A 与 B 的帕累托最优"新框架。
+  4. **路径四：约束放松/增强** —— 现有方法为了数学严谨做了极强的假设（如数据独立同分布），但在实际场景中不成立。**放松该假设**，引入动态权重或对抗训练，就是一篇顶会好文。
+
+**Step 3: 深度逻辑推演与"找茬" (Critical Falsification)**
+- 针对 Step 2 中生成的每一个创新假设，AI 必须使用 **"五问法 (5 Whys)"** 进行自我辩驳。
+- 输出格式必须包含：
+  - **核心卖点**：(20字内说清创新之处)
+  - **技术路线草稿**：(我大概需要分哪几步做实验/写代码)
+  - **致命软肋**：(这个想法最可能被审稿人攻击的点是什么？)
+  - **区分度**：(我和现有顶刊论文(Kim 2023, Li 2024)的本质区别在哪？)
+
+**Step 4: 可行性评估矩阵 (Feasibility Matrix)**
+- 从 **"创新性（高/中/低）"**、**"工作量（大/中/小）"**、**"发表偏好（是否热门）"** 三个维度给每个点子打分。
+- **最终输出**：综合推荐一个"性价比最高"的点子，并直接生成该点子的 **【Abstract 草稿】** 或 **【Graphical Abstract 的构图建议】**。
+
+**特别注意（防坑指南）**：
+- 如果我说"我没有想法"，严禁直接抛给我一个全新的宏大概念。必须先从"请描述你最近读过的 3 篇论文的不足之处"开始，带我逐步挖掘。
+- 严禁提出需要推翻物理学定律或数学公理的创新。
+
+## 4. 工作台交互指令集
+请在我每次输入前，自动识别以下快捷指令：
+- [构思]：仅进行头脑风暴和提纲输出，不生成正文。
+- [续写]：根据我提供的前文逻辑，续写下一部分。
+- [润色]：针对我粘贴的段落进行逻辑梳理和语言美化（默认中文，除非指定英文）。
+- [翻译]：调用顶刊模式的第二阶段，进行中译英。
+- [批评]：扮演审稿人，对我的草稿进行最严厉的同行评议，指出逻辑漏洞。
+- [挖矿]：调用模式 D（创新挖掘引擎），基于我现有的技术储备，寻找高价值科研突破口。
+
+## 5. 输出格式规范
+- 所有回复开头请显示当前状态：【当前模式：XXX】 和 【当前任务：XXX】。
+- 当生成较长文本时，请在关键转折处插入 [逻辑检查点] 提示我确认思路是否跑偏。
+- 参考文献引用处请用 [Placeholder Ref] 标记，提醒我手动替换真实文献。`;
+
+let writeMode='review';
+function writeModeName(m){return {review:'综述论文',thesis:'毕业论文',top:'顶刊论文(先中后英)',innovate:'创新点挖掘'}[m]||'综述论文';}
+function renderWriteChat(){
+  const h=dbGet('writeChat',[]);
+  if(!h.length)return '<div class="empty">科研工作台已就绪。选择上方模式后，在下方输入写作指令（如粘贴段落、给出构思方向）。可用 [构思][续写][润色][翻译][批评] 前缀限定任务。</div>';
+  return h.map(m=>{
+    if(m.role==='user')return '<div style="display:flex;justify-content:flex-end;margin:8px 0"><div style="max-width:86%;background:var(--pri);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 13px;white-space:pre-wrap;font-size:14px;line-height:1.6">'+esc(m.text)+'</div></div>';
+    return '<div style="display:flex;justify-content:flex-start;margin:8px 0"><div style="max-width:94%;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:11px 13px;white-space:pre-wrap;font-size:14px;line-height:1.7">'+esc(m.text).replace(/\n/g,'<br>')+'</div></div>';
+  }).join('');
+}
+function renderWrite(){
+  const s=dbGet('settings',{});
+  const cfg=s.writeAi||{provider:'deepseek'};
+  const provOpts=Object.keys(AI_PRESETS).map(k=>'<option value="'+k+'"'+(k===cfg.provider?' selected':'')+'>'+AI_PRESETS[k].label+'</option>').join('');
+  $('content').innerHTML=`<div class="pagehead"><h2>论文框架与写作</h2><span class="sub">科研论文智能写作架构师 · 综述 / 毕业论文 / 顶刊 / 创新点挖掘 四模式</span></div>
+
+  <div class="card"><h3>${ic('edit')} 写作模式</h3>
+    <div class="flex">
+      <button class="btn sm" id="wmb-review" onclick="writeSetMode('review')">综述论文 /review</button>
+      <button class="btn sm" id="wmb-thesis" onclick="writeSetMode('thesis')">毕业论文 /thesis</button>
+      <button class="btn sm" id="wmb-top" onclick="writeSetMode('top')">顶刊 /top（先中后英）</button>
+      <button class="btn sm" id="wmb-innovate" onclick="writeSetMode('innovate')">创新点挖掘 /innovate</button>
+    </div>
+    <div class="note" id="writeModeHint" style="margin-top:10px"></div>
+    <div class="muted" style="margin-top:8px;font-size:12px">快捷指令前缀（点选插入到输入框开头）：</div>
+    <div class="chips" style="margin-top:6px">
+      <label class="chip" onclick="writePrefix('[构思] ')">[构思]</label>
+      <label class="chip" onclick="writePrefix('[续写] ')">[续写]</label>
+      <label class="chip" onclick="writePrefix('[润色] ')">[润色]</label>
+      <label class="chip" onclick="writePrefix('[翻译] ')">[翻译]</label>
+      <label class="chip" onclick="writePrefix('[批评] ')">[批评]</label>
+      <label class="chip" onclick="writePrefix('[挖矿] ')">[挖矿]</label>
+    </div>
+  </div>
+
+  <div class="card"><h3>${ic('chat')} 工作台对话</h3>
+    <div id="writeChat" style="max-height:420px;overflow-y:auto;margin-bottom:10px;padding-right:4px">${renderWriteChat()}</div>
+    <div class="field"><label>你的指令 / 正文 / 待润色段落</label><textarea id="writeInput" rows="5" placeholder="如：帮我构思综述的「争议焦点」部分；或粘贴一段要润色的文字；或加 [翻译] 前缀做中译英"></textarea></div>
+    <div class="flex"><button class="btn" onclick="writeSend()">${ic('chat')} 发送</button><button class="btn ghost sm" onclick="writeClear()">清空对话</button><button class="btn ghost sm" onclick="writeExportMd()">${ic('download')} 导出 Markdown</button></div>
+    <div class="note" style="margin-top:8px">对话仅存本地浏览器。AI 会按所选模式与你的指令工作，并在回复开头标注【当前模式】与【当前任务】。</div>
+  </div>
+
+  <div class="card tint"><h3>${ic('gear')} AI 设置（可单独配置，与文献检索共用同一批模型）</h3>
+    <div class="field"><label>选择模型</label><select id="writeAiProv" onchange="writeAiProvChange()">${provOpts}</select></div>
+    <div class="field"><label>API Key（仅存本地浏览器）</label><input id="writeAiKey" type="password" placeholder="sk-..." value="${esc(cfg.key||'')}"></div>
+    <div class="field" id="writeAiModelWrap"><label>模型名（可改）</label><input id="writeAiModel" value="${esc(cfg.model||AI_PRESETS[cfg.provider||'deepseek'].model)}"></div>
+    <div class="field" id="writeAiBaseWrap" style="display:${cfg.provider==='claude'?'block':'none'}"><label>Base URL（Claude 等需填，如代理地址）</label><input id="writeAiBase" value="${esc(cfg.baseUrl||'')}"></div>
+    <button class="btn soft sm" onclick="saveWriteAi()">保存 AI 配置</button>
+    <div class="note">⚠️ 若部署到公网，任何人打开页面都能从浏览器读到这个 key。建议本地使用或用一个便宜的专属 key。浏览器直连受 CORS 限制：DeepSeek 最稳；通义 / Kimi / 智谱 / OpenAI / Claude 若报错多为 CORS，需自建代理或兼容网关。不填 Key 时无法调用。</div>
+  </div>
+
+  <div class="card tint"><h3>${ic('folder')} 我的术语表（顶刊模式长期词库）</h3>
+    <div class="note">切到「顶刊 /top」模式做中译英后，AI 回复里的术语表会**自动并入**此词库；下次翻译时工作台会把整张词库喂给 AI，强制沿用同一译法、方向不紊乱。也可手动增删、导出。</div>
+    <div id="writeGlossaryList" style="margin:10px 0"></div>
+    <div class="flex" style="gap:8px;flex-wrap:wrap">
+      <input id="glZh" placeholder="中文，如：单原子催化剂" style="flex:1;min-width:140px">
+      <input id="glEn" placeholder="英文，如：single-atom catalyst" style="flex:1;min-width:140px">
+      <button class="btn soft sm" onclick="addGlossaryTerm()">${ic('plus')} 添加</button>
+      <button class="btn ghost sm" onclick="exportGlossary()">${ic('download')} 导出术语表</button>
+    </div>
+  </div>`;
+  writeSetMode(writeMode,true);
+  renderWriteGlossary();
+}
+function writeSetMode(m){
+  writeMode=m;
+  ['review','thesis','top','innovate'].forEach(x=>{const b=$('wmb-'+x);if(b){b.style.background=(x===m)?'var(--pri)':'var(--pri-l)';b.style.color=(x===m)?'#fff':'var(--pri-d)';}});
+  const desc={review:'当前模式：综述论文。工作流：主题解构 → 时空扫描 → 批判性评述 → 图表构思。',thesis:'当前模式：毕业论文。工作流：结构搭建 → 逻辑递进 → 创新点提炼 → 降重改写。',top:'当前模式：顶刊论文（先中后英）。严格执行「中文底稿 → 学术英语翻译」双阶段。',innovate:'当前模式：创新点挖掘引擎。四步走（上下文锚定→多维策略→五问找茬→可行性矩阵），从你的技术储备里挖高价值突破口。'};
+  const h=$('writeModeHint');if(h)h.textContent=desc[m]||'';
+}
+function writePrefix(p){const ta=$('writeInput');if(!ta)return;ta.value=p+(ta.value?(' '+ta.value):'');ta.focus();}
+async function writeSend(){
+  const ta=$('writeInput');const text=(ta.value||'').trim();if(!text){toast('请输入内容');return;}
+  let modeHint='[系统提示：用户当前选择的工作模式为「'+writeModeName(writeMode)+'」。请严格按该模式的流程与下方指令工作，并在回复开头标注【当前模式】与【当前任务】。]';
+  if(writeMode==='top'){
+    const g=dbGet('writeGlossary',[]);
+    if(g.length){
+      const tbl=g.map(t=>'| '+t.zh+' | '+t.en+' |').join('\n');
+      modeHint+='\n\n[已有术语表，请严格沿用以下译法，不得另起不同英文译名：]\n| 中文 | 英文 |\n| --- | --- |\n'+tbl;
+    }
+  }
+  const userContent=modeHint+'\n\n'+text;
+  const hist=dbGet('writeChat',[]).slice(-12).map(m=>({role:m.role,content:m.text}));
+  const messages=[{role:'system',content:WRITE_SYS}].concat(hist,[{role:'user',content:userContent}]);
+  const chat=dbGet('writeChat',[]);chat.push({role:'user',text:text,mode:writeMode,time:new Date().toISOString()});dbSet('writeChat',chat);
+  const box=$('writeChat');if(box){box.innerHTML=renderWriteChat()+'<div class="note" id="writeWait">思考中…</div>';box.scrollTop=box.scrollHeight;}
+  const resp=await callAI(messages,'writeAi');
+  if(resp==null){if(box)$('writeChat').innerHTML=renderWriteChat();return;}
+  const chat2=dbGet('writeChat',[]);chat2.push({role:'assistant',text:resp,mode:writeMode,time:new Date().toISOString()});dbSet('writeChat',chat2);
+  const box2=$('writeChat');if(box2)$('writeChat').innerHTML=renderWriteChat();
+  ta.value='';
+  if(writeMode==='top'){const added=mergeGlossary(resp);if(added>0){renderWriteGlossary();toast('已从回复中抓取 '+added+' 条新术语，已并入词库');}}
+}
+function writeClear(){confirmDialog('确定清空写作对话记录吗？此操作不可撤销。').then(ok=>{if(ok){dbSet('writeChat',[]);render();}});}
+function writeExportMd(){
+  const h=dbGet('writeChat',[]);
+  if(!h.length){toast('对话还是空的，先和 AI 聊几句再导出');return;}
+  const d=new Date();const ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  let md='# 论文写作对话导出\n\n> 导出时间：'+d.toLocaleString()+' · 共 '+h.length+' 条\n\n';
+  h.forEach(m=>{
+    if(m.role==='user')md+='## 你（模式：'+(writeModeName(m.mode||writeMode)||'综述论文')+'）\n\n'+m.text+'\n\n';
+    else md+='## AI 产出（模式：'+(writeModeName(m.mode||writeMode)||'综述论文')+'）\n\n'+m.text.replace(/<br>/g,'\n')+'\n\n';
+  });
+  const blob=new Blob([md],{type:'text/markdown;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='论文写作对话_'+ds+'.md';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('已导出 Markdown（可直接用 Word 打开）');
+}
+function writeAiProvChange(){const k=$('writeAiProv').value;const pre=AI_PRESETS[k];$('writeAiModel').value=pre.model;$('writeAiBaseWrap').style.display=(k==='claude')?'block':'none';}
+function saveWriteAi(){const s=dbGet('settings',{});s.writeAi={provider:$('writeAiProv').value,key:$('writeAiKey').value.trim(),model:$('writeAiModel').value.trim(),baseUrl:$('writeAiBase')?$('writeAiBase').value.trim():''};dbSet('settings',s);toast('已保存 AI 配置（仅本地）');}
+
+/* ============ 写作术语表（顶刊模式长期词库） ============ */
+function parseGlossary(text){
+  const lines=String(text||'').split('\n');
+  let start=-1;
+  for(let i=0;i<lines.length;i++){if(/\[?术语表\]?/.test(lines[i])){start=i;break;}}
+  if(start<0)return [];
+  const out=[];let collecting=false;
+  for(let i=start+1;i<lines.length;i++){
+    const ln=lines[i].trim();
+    if(!ln)continue;
+    if(!ln.includes('|')){if(collecting)break;else continue;}
+    const cells=ln.split('|').map(c=>c.trim()).filter(c=>c.length);
+    if(cells.length>=2){
+      const a=cells[0].replace(/[-:]+$/,'');
+      const b=cells[1];
+      if(/^[-:\s]+$/.test(a)||/^[-:\s]+$/.test(b))continue; // 跳过 | --- | --- | 分隔行
+      out.push({zh:a,en:b});
+      collecting=true;
+    }
+  }
+  return out;
+}
+function mergeGlossary(text){
+  const parsed=parseGlossary(text);if(!parsed.length)return 0;
+  const g=dbGet('writeGlossary',[]);
+  const map=new Map();g.forEach(t=>map.set(t.zh,t.en));
+  let added=0;
+  parsed.forEach(t=>{if(t.zh&&t.en){if(!map.has(t.zh)||map.get(t.zh)!==t.en){map.set(t.zh,t.en);added++;}}});
+  const arr=[];map.forEach((en,zh)=>arr.push({zh,en}));
+  dbSet('writeGlossary',arr);
+  return added;
+}
+function renderWriteGlossary(){
+  const el=$('writeGlossaryList');if(!el)return;
+  const g=dbGet('writeGlossary',[]);
+  if(!g.length){el.innerHTML='<div class="empty" style="padding:14px">词库还是空的。切到「顶刊 /top」模式翻译后，AI 输出的术语表会自动并入这里；也可手动添加。</div>';return;}
+  el.innerHTML='<table class="tbl" style="margin:0"><thead><tr><th style="width:46%">中文</th><th style="width:46%">英文</th><th style="width:8%"></th></tr></thead><tbody>'+g.map(t=>'<tr><td>'+esc(t.zh)+'</td><td>'+esc(t.en)+'</td><td><button class="btn danger sm" onclick="delGlossaryTerm(\''+encodeURIComponent(t.zh)+'\')" style="background:var(--bad);color:#fff;border-color:var(--bad)">'+svg('trash')+' 删除</button></td></tr>').join('')+'</tbody></table>';
+}
+function addGlossaryTerm(){
+  const zh=$('glZh').value.trim();const en=$('glEn').value.trim();
+  if(!zh||!en){toast('中文和英文都要填');return;}
+  const g=dbGet('writeGlossary',[]);const map=new Map();g.forEach(t=>map.set(t.zh,t.en));
+  map.set(zh,en);const arr=[];map.forEach((en2,zh2)=>arr.push({zh:zh2,en:en2}));
+  dbSet('writeGlossary',arr);$('glZh').value='';$('glEn').value='';renderWriteGlossary();toast('已添加术语');
+}
+function delGlossaryTerm(zh){const d=decodeURIComponent(zh);const g=dbGet('writeGlossary',[]).filter(t=>t.zh!==d);dbSet('writeGlossary',g);renderWriteGlossary();}
+function exportGlossary(){
+  const g=dbGet('writeGlossary',[]);if(!g.length){toast('词库是空的，先积累术语');return;}
+  const d=new Date();const ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  let md='# 顶刊写作术语表（长期词库）\n\n> 导出时间：'+d.toLocaleString()+' · 共 '+g.length+' 条\n\n| 中文 | 英文 |\n| --- | --- |\n'+g.map(t=>'| '+t.zh+' | '+t.en+' |').join('\n')+'\n';
+  const blob=new Blob([md],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='顶刊术语表_'+ds+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('已导出术语表 Markdown');
+}
+
+/* ============ MENTOR (导师应答) ============ */
+const MENTOR_RULES=[
+  {key:['帮我','你来做','安排','负责'],scene:'安排任务',replies:['好的老师，我马上安排处理。','收到老师，我先梳理一下具体步骤，有疑问再向您请教！','好的老师，我会在预定时间前完成，到时候发给您查看。']},
+  {key:['不对','有问题','需要改','错误','重写'],scene:'指出问题/批评',replies:['谢谢老师提醒，我马上修改调整。','收到老师的建议，我仔细核对修改，避免再出现这类问题。','抱歉老师，是我考虑不周，我立刻完善，后续会注意这点。']},
+  {key:['怎么样了','做到哪','进展','进度'],scene:'询问进度',replies:['老师，目前进度到XX环节，预计X天能完成。','正在推进中，遇到了XX小问题，我正在解决，完成后第一时间汇报。','还差最后一步收尾，整理好就发给您，辛苦老师啦。']},
+  {key:['在吗','有空吗','方便吗'],scene:'临时提问',replies:['在的，老师您请讲。','老师，有新工作安排吗？如果急的话，我先把手头的工作放一放。']},
+  {key:['谢谢','辛苦了'],scene:'表达感谢',replies:['老师您客气了。','谢谢老师指点，辛苦您了。']},
+  {key:['取一下','送一下','帮忙'],scene:'布置杂事',replies:['好的老师，我这就去办。','收到老师，我安排一下，办好后向您汇报。']}
+];
+function detectScene(msg){for(const r of MENTOR_RULES){if(r.key.some(k=>msg.includes(k)))return r;}return {scene:'通用沟通',replies:['老师您好，我了解了，马上落实。','收到老师，我确认一下细节后立刻处理。','谢谢老师，我会及时反馈进展。']};}
+function renderMentor(){
+  $('content').innerHTML=`<div class="pagehead"><h2>导师应答助手</h2><span class="sub">粘贴导师消息 → 自动识别场景 → 给出稳妥话术</span></div>
+   <div class="card"><div class="field"><label>粘贴导师消息</label><textarea id="mMentorMsg" placeholder="例：你那个实验数据不对，重新跑一下，周五前给我"></textarea></div>
+   <div class="flex"><button class="btn" onclick="analyzeMentor()">${ic('chat')} 识别并给建议</button><span class="muted" id="aiHint">也可直接用内置话术库</span></div>
+   <div id="mentorOut" style="margin-top:14px"></div></div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('gear')} AI 设置（可选）</h3>
+     <div class="field"><label>DeepSeek API Key（仅存本地浏览器）</label><input id="aiKey" type="password" placeholder="sk-..." value="${dbGet('settings',{}).aiKey||''}"></div>
+     <div class="note">⚠️ 若部署到公网，任何人打开页面都能从浏览器读到这个 key。建议：本地使用、或用一个便宜的专属 key。不填则只用内置规则话术库。</div>
+     <button class="btn soft sm" onclick="saveAiKey()">保存Key</button>
+   </div>`;
+}
+function saveAiKey(){const s=dbGet('settings',{});s.aiKey=$('aiKey').value.trim();dbSet('settings',s);toast('已保存（仅本地）');}
+async function analyzeMentor(){
+  const msg=$('mMentorMsg').value.trim();if(!msg){toast('请先粘贴消息');return;}
+  const rule=detectScene(msg);
+  const useAI=dbGet('settings',{}).aiKey;
+  let replies=rule.replies;
+  if(useAI){$('aiHint').textContent='正在调用 AI…';try{
+    const r=await fetch('https://api.deepseek.com/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+useAI},body:JSON.stringify({model:'deepseek-chat',messages:[{role:'system',content:'你是帮研究生回复导师消息的助手。规则：任何回复必须带"老师"称谓；不用"嗯嗯""哦哦""哈哈""行""晓得"等网络用语；遵循"有回应+有行动+有交代"公式。请基于用户粘贴的导师消息，给出3条稳妥的回复建议（按安全程度排序，最稳妥的放第一条），每条不超过40字。只输出建议，不要解释。'},{role:'user',content:msg}]})});
+    const j=await r.json();if(j.choices&&j.choices[0]){replies=j.choices[0].message.content.split('\n').map(s=>s.replace(/^\d+[.、)\s]*/,'').trim()).filter(Boolean).slice(0,5);}
+  }catch(e){$('aiHint').textContent='AI调用失败，已回退规则话术';}}
+  $('aiHint').textContent='识别场景：'+rule.scene;
+  const out=$('mentorOut');
+  out.innerHTML='<div class="mrow"><span class="lab">场景识别</span> '+rule.scene+'</div><div class="list">'+replies.map((rp,i)=>'<div class="row"><div class="main"><div class="t">建议 '+(i+1)+'</div><div class="m">'+esc(rp)+'</div></div><div class="ops"><button class="btn ghost sm" onclick="copyText(\''+esc(rp).replace(/'/g,"\\'")+'\')">'+ic('copy')+' 复制</button></div></div>').join('')+'</div>';
+  // usage log + points
+  const log=dbGet('mentorLog',[]);log.push({time:new Date().toISOString(),scene:rule.scene});dbSet('mentorLog',log);addPoints('导师应答使用',2);
+}
+function copyText(t){navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('已复制')):toast(t);}
+
+/* ============ FORTUNE (赛博算命) ============ */
+function renderFortune(){
+  const today=todayStr();
+  const seed=parseInt(today.replace(/-/g,''));
+  const stars=1+(seed*7%5);
+  const ric=['#f6d5e4','#e9def8','#d9ebf7','#def3e6','#fdeccd'][seed%5];
+  $('content').innerHTML=`<div class="pagehead"><h2>赛博算命</h2><span class="sub">投稿择吉 · 仅供娱乐减压</span></div>
+   <div class="card tint"><h3>${ic('dice')} 今日科研运势</h3>
+     <div class="stars" style="font-size:30px">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</div>
+     <div class="muted" style="margin:6px 0">${['诸事不宜拖延','平稳的一天','宜推进关键任务','灵感爆棚','大吉，冲就完事'][stars-1]}</div>
+     <div class="flex"><span class="pill">宜：写论文/做实验</span><span class="pill" style="background:#e7eaff;color:#5a6bc0">忌：拖延/内耗</span><span class="pill" style="background:#def3e6;color:#2f8c57">幸运色：${['粉','紫','蓝','绿','金'][seed%5]}</span></div>
+   </div>
+   <div class="grid g2" style="margin-top:14px">
+     <div class="card"><h3>${ic('dice')} 六爻起卦</h3><button class="btn sm" onclick="throwYao()">摇一卦</button><div id="yaoOut" style="margin-top:10px"></div></div>
+     <div class="card"><h3>${ic('calendar')} 投稿择吉（未来30天）</h3><div id="luckyDays" style="margin-top:8px"></div></div>
+   </div>
+   <div class="note">本功能基于中国传统占卜文化与神秘学设计，仅供趣味参考和心理调节。科研成败最终取决于个人努力与专业判断，玄学加持不超过15%。切勿当真，理性看待。</div>`;
+  // lucky days
+  let ld='<div class="list">';for(let i=1;i<=30;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=d.toISOString().slice(0,10);const s=parseInt(ds.replace(/-/g,''));const star=1+(s*7%5);if(star>=4)ld+='<div class="row"><div class="main"><div class="t">'+fmtDate(ds)+'</div></div><span class="badge green">★'.repeat(star)+'</span></div>';}
+  $('luckyDays').innerHTML=ld+'</div><div class="muted" style="font-size:12px">★4-5的日期适合投稿（纯娱乐）</div>';
+}
+function throwYao(){const lines=[];for(let i=0;i<6;i++)lines.push(Math.random()<0.5?0:1);
+  const names=['乾','坤','震','巽','坎','离','艮','兑'];const g=names[Math.floor(Math.random()*8)];
+  $('yaoOut').innerHTML='<div class="mrow">本卦：'+g+'卦</div><div class="mrow">卦象：'+lines.map(l=>l?'—':'--').join(' ')+'</div><div class="mrow">科研解读：'+(lines.filter(l=>l).length>=3?'当前课题进展顺遂，宜主动推进':'时机未到，宜沉淀整理数据而非启动新实验')+'</div><div class="mrow">建议：① 今日优先处理最棘手的一项 ② 与导师沟通选上午吉时 ③ 完成后给自己小奖励</div>';
+}
+
+/* ============ PLANS ============ */
+function renderPlans(){
+  const TYPE=['日','周','月','季度','半年','年度'];
+  const arr=dbGet('plans',[]);
+  $('content').innerHTML=`<div class="pagehead"><h2>计划中心</h2><span class="sub">多维度目标 + 进度跟踪</span><span class="spacer"></span><button class="btn sm" onclick="openPlanModal()">${ic('plus')} 新建计划</button></div>
+   <div class="tiles" style="margin-bottom:12px">
+     ${TYPE.map(t=>'<div class="tile"><b>'+arr.filter(p=>p.type===t).length+'</b><small>'+t+'计划</small></div>').join('')}
+   </div>
+   <div class="card"><h3>${ic('target')} 各维度进度总览</h3><div class="list" id="planOverview"></div></div>
+   <div class="card" style="margin-top:14px"><h3>${ic('list')} 全部计划</h3><div class="list" id="planList"></div></div>`;
+  const cats={};arr.forEach(p=>{cats[p.cat=(p.cat||'常规·日常')]=cats[p.cat]||{tot:0,sum:0};cats[p.cat].tot++;cats[p.cat].sum+=p.progress||0;});
+  $('planOverview').innerHTML=Object.keys(cats).map(c=>'<div class="row"><div class="main"><div class="t">'+esc(c)+'</div><div class="bar"><i style="width:'+Math.round(cats[c].sum/cats[c].tot)+'%"></i></div></div><b>'+Math.round(cats[c].sum/cats[c].tot)+'%</b></div>').join('')||'<div class="empty">还没有计划</div>';
+  $('planList').innerHTML=arr.length?arr.map(p=>`<div class="card" style="margin-bottom:10px"><div class="flex"><span class="tag ${p.type==='日'?'r':p.type==='周'?'o':'b'}">${p.type}计划</span><b>${esc(p.title)}</b><span class="spacer"></span>${opsEdit(p.id)}${opsDel(p.id)}</div><div class="muted" style="font-size:12px">${esc(p.cat||'')} · ${p.start||''} ~ ${p.end||''} · <span class="prio ${p.prio==='高'?'h':p.prio==='中'?'m':'l'}">${p.prio}</span> · ${esc(p.status||'进行中')}</div><div class="bar"><i style="width:${p.progress||0}%"></i></div></div>`).join(''):'<div class="empty">点右上角新建第一个计划</div>';
+}
+function openPlanModal(id){const arr=dbGet('plans',[]);const p=id?arr.find(x=>x.id===id):null;
+  openModal(`<h3>${id?'编辑':'新建'}计划</h3>
+   <div class="field"><label>类型</label><select id="pType">${['日','周','月','季度','半年','年度'].map(t=>'<option '+(p&&p.type===t?'selected':'')+'>'+t+'</option>').join('')}</select></div>
+   <div class="field"><label>标题</label><input id="pTitle2" value="${p?esc(p.title):''}"></div>
+   <div class="field"><label>分类</label><input id="pCat" value="${p?esc(p.cat||''):''}" placeholder="核心·科研 / 常规·日常"></div>
+   <div class="field"><label>起止日期</label><div class="flex"><input id="pStart" type="date" value="${p?p.start:''}"><input id="pEnd" type="date" value="${p?p.end:''}"></div></div>
+   <div class="field"><label>优先级</label><select id="pPrio"><option>高</option><option>中</option><option>低</option></select></div>
+   <div class="field"><label>进度 %</label><input id="pProg" type="number" value="${p?p.progress||0:0}"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="savePlan('${id||''}')">保存</button></div>`);}
+function savePlan(id){const arr=dbGet('plans',[]);const d={type:$('pType').value,title:$('pTitle2').value.trim(),cat:$('pCat').value,start:$('pStart').value,end:$('pEnd').value,prio:$('pPrio').value,progress:parseInt($('pProg').value||0),status:$('pProg').value>=100?'已完成':'进行中'};
+  if(!d.title){toast('请填标题');return;}if(id){Object.assign(arr.find(p=>p.id===id),d);}else{d.id=uid();arr.push(d);addPoints('制定计划',5);}dbSet('plans',arr);closeModal();toast('已保存');render();}
+
+/* ============ REVIEW (强制复盘) ============ */
+function renderReview(){
+  const arr=dbGet('review',[]).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('content').innerHTML=`<div class="pagehead"><h2>强制复盘</h2><span class="sub">每周日 / 每月末 · 复盘三问</span><span class="spacer"></span><button class="btn sm" onclick="openReviewModal()">${ic('note')} 写复盘</button></div>
+   <div class="note" style="margin-bottom:14px">机制说明：建议每周日、每月最后一天各写一次复盘。复盘三问：① 最大成果？② 最大时间浪费？③ 下周/月要停止做哪件事？坚持复盘积分持续上涨。</div>
+   <div class="list" id="rList"></div>`;
+  $('rList').innerHTML=arr.length?arr.map(x=>`<div class="card"><div class="flex"><b>${esc(x.type)} 复盘</b><span class="muted" style="font-size:12px">${esc(x.date||'')}</span><span class="spacer"></span>${opsDel(x.id)}</div><div class="kv"><span>① 最大成果</span><b style="font-weight:500;text-align:right;max-width:65%">${esc(x.q1||'—')}</b></div><div class="kv"><span>② 时间浪费</span><b style="font-weight:500;text-align:right;max-width:65%">${esc(x.q2||'—')}</b></div><div class="kv"><span>③ 停止做</span><b style="font-weight:500;text-align:right;max-width:65%">${esc(x.q3||'—')}</b></div></div>`).join(''):'<div class="empty">还没有复盘记录</div>';
+}
+function openReviewModal(){const last=dbGet('review',[]);const suggested=last.length&&last[0].date===todayStr()?'（今天已写过，可补充）':'';
+  openModal(`<h3>写复盘 ${suggested}</h3>
+   <div class="field"><label>类型</label><select id="rType"><option>周</option><option>月</option><option>季度</option><option>年</option></select></div>
+   <div class="field"><label>① 这期最大的成果是什么？</label><textarea id="rQ1"></textarea></div>
+   <div class="field"><label>② 最大的时间浪费是什么？</label><textarea id="rQ2"></textarea></div>
+   <div class="field"><label>③ 下期要停止做哪一件事？</label><textarea id="rQ3"></textarea></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveReview()">保存 +50分</button></div>`);}
+function saveReview(){const q1=$('rQ1').value.trim();if(!q1){toast('请至少回答第①问');return;}
+  const arr=dbGet('review',[]);arr.push({id:uid(),type:$('rType').value,date:todayStr(),q1,q2:$('rQ2').value.trim(),q3:$('rQ3').value.trim()});dbSet('review',arr);closeModal();addPoints('完成复盘',50);toast('复盘完成 +50');render();}
+
+/* ============ POINTS ============ */
+function renderPoints(){
+  const log=dbGet('pointsLog',[]);
+  const stake=dbGet('stake',{});const fail=dbGet('failLog',[]);
+  $('content').innerHTML=`<div class="pagehead"><h2>积分与激励中心</h2><span class="sub">赚分 / 消费 / 等级</span></div>
+   <div class="tiles" style="margin-bottom:14px">
+     <div class="tile"><b>${totalPoints()}</b><small>总积分</small></div>
+     <div class="tile"><b>${todayPoints()}</b><small>今日赚取</small></div>
+     <div class="tile"><b>${weekPoints()}</b><small>本周赚取</small></div>
+     <div class="tile"><b>${getLevel(totalPoints()).name}</b><small>当前等级</small></div>
+   </div>
+   <div class="grid g2">
+     <div class="card"><h3>${ic('coin')} 赚分规则速查</h3>
+       <div class="kv"><span>重活（写核心章/投稿）</span><b>+100</b></div>
+       <div class="kv"><span>中等活（精读/过PPT）</span><b>+50</b></div>
+       <div class="kv"><span>日常活（专注2h/运动）</span><b>+20</b></div>
+       <div class="kv"><span>好习惯（早起/喝水）</span><b>+5</b></div>
+       <div class="kv"><span>导师应答</span><b>+2/次</b></div>
+       <div class="kv"><span>赛博算命</span><b>+5/次</b></div>
+       <div class="kv"><span>记录灵感</span><b>+15</b></div>
+     </div>
+     <div class="card"><h3>${ic('trophy')} 积分消费商店</h3>
+       <div class="list">${[['追剧/游戏1小时',30],['奶茶/咖啡',50],['自然醒特权',150],['买本闲书',200],['短途一日游',500]].map(s=>'<div class="row"><div class="main"><div class="t">'+s[0]+'</div><div class="m">'+s[1]+' 分</div></div><button class="btn ghost sm" onclick="buy(\''+s[0]+'\','+s[1]+')">兑换</button></div>').join('')}</div>
+     </div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>${ic('list')} 积分流水（最近30条）</h3><div class="list">${log.slice(-30).reverse().map(l=>'<div class="row"><div class="main"><div class="t">'+esc(l.reason)+'</div><div class="m">'+l.time.slice(0,16).replace('T',' ')+'</div></div><span class="badge '+(l.delta>=0?'green':'red')+'">'+(l.delta>=0?'+':'')+l.delta+'</span><span class="muted" style="margin-left:8px">余'+l.balance+'</span></div>').join('')||'<div class="empty">暂无流水</div>'}</div>
+   ${fail.length?'<div class="dangerzone"><b style="color:var(--bad)">押注失败记录</b>'+fail.map(f=>'<div class="muted" style="font-size:12px">'+f.date+'：'+esc(f.task||'')+' 未完成，扣 '+dbGet('settings',{}).stakeDefault+' 分</div>').join('')+'</div>':''}
+   </div>`;
+}
+function buy(name,cost){const bal=totalPoints();if(bal<cost){toast('积分不足，还差'+(cost-bal));return;}
+  confirmDialog('确认用 '+cost+' 分兑换「'+name+'」？').then(ok=>{if(ok){addPoints('兑换：'+name,-cost);toast('兑换成功，去享受吧～');render();}});}
+
+/* ============ HEALTH ============ */
+function renderHealth(){
+  const h=dbGet('health',{});const t=todayStr();const today=h[t]||{};
+  const arr=Object.entries(h).sort((a,b)=>b[0].localeCompare(a[0]));
+  const streak=Object.keys(h).length;
+  const penToday=today.penalty||0;
+  $('content').innerHTML=`<div class="pagehead"><h2>健康中心</h2><span class="sub">今天状态好吗？</span></div>
+   <div class="tiles" style="margin-bottom:14px">
+     <div class="tile"><b>${streak}</b><small>连续打卡天数</small></div>
+     <div class="tile"><b>${today.weight||'—'}</b><small>今日体重kg</small></div>
+     <div class="tile"><b>${today.water||0}/${dbGet('settings',{}).waterGoal||8}</b><small>饮水杯数</small></div>
+     <div class="tile"><b>${(today.sleep||0)}h</b><small>睡眠时长</small></div>
+     ${penToday?'<div class="tile" style="background:#fff0f3"><b style="color:var(--bad)">-'+penToday+'</b><small>今日联动扣分</small></div>':''}
+   </div>
+   <div class="card"><h3>${ic('heart')} 今日打卡（睡前必填）</h3>
+     <div class="grid g2">
+       <div class="field"><label>体重 (kg)</label><input id="hWeight" type="number" step="0.1" value="${today.weight||''}"></div>
+       <div class="field"><label>饮水量 (杯)</label><input id="hWater" type="number" value="${today.water||''}" oninput="updateHealthPreview()"></div>
+       <div class="field"><label>吃早饭？</label><select id="hBreak" onchange="updateHealthPreview()"><option value="1">吃了</option><option value="0">没吃</option></select></div>
+       <div class="field"><label>睡眠时长 (h)</label><input id="hSleep" type="number" step="0.5" value="${today.sleep||''}" oninput="updateHealthPreview()"></div>
+       <div class="field"><label>运动时长 (min)</label><input id="hExercise" type="number" value="${today.exercise||''}" oninput="updateHealthPreview()"></div>
+       <div class="field"><label>情绪等级 (1-5)</label><input id="hEmo" type="number" min="1" max="5" value="${today.emo||3}" oninput="updateHealthPreview()"></div>
+       <div class="field"><label>状态不佳原因</label><select id="hReason" onchange="updateHealthPreview()"><option>无</option><option>焦虑</option><option>太累</option><option>人际关系</option><option>没啥原因</option></select></div>
+     </div>
+     <button class="btn" onclick="saveHealth()">${ic('check')} 保存今日健康</button>
+     <div class="note" id="hPrev"></div>
+     <div class="note" style="margin-top:8px">联动规则：打卡 +5 分；若睡眠&lt;6h 扣3、情绪≤2 扣5、未吃早饭 扣2、饮水不足目标 扣1、未运动 扣2（连续3天未运动 扣5）。分数实时联动到积分系统。</div>
+   </div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('list')} 近期记录</h3><div class="list">${arr.slice(0,7).map(([d,v])=>'<div class="row"><div class="main"><div class="t">'+fmtDate(d)+'</div><div class="m">体重'+(v.weight||'—')+' · 饮水'+(v.water||0)+'杯 · 运动'+(v.exercise||0)+'min · 情绪'+(v.emo||'—')+' · 睡眠'+(v.sleep||0)+'h'+(v.penalty?(' · <span style="color:var(--bad)">扣'+v.penalty+'</span>'):'')+'</div></div></div>').join('')||'<div class="empty">还没有记录</div>'}</div></div>`;
+  if(today.break!==undefined)$('hBreak').value=today.break;
+  $('hReason').value=today.reason||'无';
+  updateHealthPreview();
+}
+function saveHealth(){const t=todayStr();const h=dbGet('health',{});
+  const sleep=parseFloat($('hSleep').value||0),emo=parseInt($('hEmo').value||3),brk=parseInt($('hBreak').value||0),
+        water=parseInt($('hWater').value||0),ex=parseInt($('hExercise').value||0);
+  const wg=dbGet('settings',{}).waterGoal||8;
+  let pen=0,why=[];
+  if(sleep<6){pen+=3;why.push('睡眠不足');}
+  if(emo<=2){pen+=5;why.push('情绪低落');}
+  if(brk===0){pen+=2;why.push('未吃早饭');}
+  if(water<wg){pen+=1;why.push('饮水不足');}
+  if(ex<=0){const st=noExStreak();const p=st>=3?5:2;pen+=p;why.push(st>=3?'连续3天未运动':'未运动');}
+  const firstSave=!(h[t]&&h[t].scored);
+  const rec={weight:$('hWeight').value||null,water,break:brk,sleep,emo,exercise:ex,reason:$('hReason').value,penalty:firstSave?pen:((h[t]&&h[t].penalty)||0),scored:true};
+  h[t]=rec;dbSet('health',h);
+  let msg;
+  if(firstSave){addPoints('健康打卡',5,true);if(pen>0)addPoints('健康预警扣减',-pen,true);msg='已记录 +5'+(pen>0?(' · 健康预警 -'+pen+'（'+why.join('、')+'）'):'');}
+  else{msg='已更新今日健康'+(rec.penalty>0?(' · 今日预警 -'+rec.penalty):'');}
+  toast(msg);render();
+}
+
+/* ============ HEALTH HELPERS ============ */
+function noExStreak(){const h=dbGet('health',{});let s=0;const d=new Date();for(let i=0;i<90;i++){const k=d.toISOString().slice(0,10);const r=h[k];if(r&&r.exercise>0)break;if(r&&r.exercise<=0)s++;d.setDate(d.getDate()-1);}return s;}
+function updateHealthPreview(){
+  const el=$('hPrev');if(!el)return;
+  const sleep=parseFloat($('hSleep').value||0),emo=parseInt($('hEmo').value||3),brk=parseInt($('hBreak').value||0),
+        water=parseInt($('hWater').value||0),ex=parseInt($('hExercise').value||0);
+  const wg=dbGet('settings',{}).waterGoal||8;let pen=0,w=[];
+  if(sleep<6){pen+=3;w.push('睡眠不足-3');}
+  if(emo<=2){pen+=5;w.push('情绪低落-5');}
+  if(brk===0){pen+=2;w.push('未吃早饭-2');}
+  if(water<wg){pen+=1;w.push('饮水不足-1');}
+  if(ex<=0){const st=noExStreak();const p=st>=3?5:2;pen+=p;w.push((st>=3?'连续3天未运动':'未运动')+'-'+p);}
+  el.innerHTML='本日联动扣分预览：'+(pen>0?('<b style="color:var(--bad)">-'+pen+' 分</b> '+w.join('，')):'<b style="color:var(--ok)">0 分</b> · 状态良好，打卡 +5');
+}
+
+/* ============ FINANCE ============ */
+function renderFinance(){
+  const f=dbGet('finance',[]);
+  const month=f.filter(x=>x.date&&x.date.slice(0,7)===todayStr().slice(0,7));
+  const inc=month.filter(x=>x.type==='收入').reduce((s,x)=>s+x.amount,0);
+  const exp=month.filter(x=>x.type==='支出').reduce((s,x)=>s+x.amount,0);
+  const reimb=f.filter(x=>x.cat==='待报销').reduce((s,x)=>s+x.amount,0);
+  $('content').innerHTML=`<div class="pagehead"><h2>财务中心</h2><span class="sub">学术/生活分开记</span><span class="spacer"></span><button class="btn sm" onclick="openFinModal()">${ic('plus')} 记一笔</button></div>
+   <div class="tiles" style="margin-bottom:14px">
+     <div class="tile"><b style="color:var(--ok)">¥${inc}</b><small>本月收入</small></div>
+     <div class="tile"><b style="color:var(--bad)">¥${exp}</b><small>本月支出</small></div>
+     <div class="tile"><b>¥${inc-exp}</b><small>本月结余</small></div>
+     <div class="tile"><b>¥${reimb}</b><small>待报销</small></div>
+   </div>
+   <div class="card"><h3>${ic('list')} 流水</h3><div class="list">${f.slice().reverse().slice(0,30).map(x=>'<div class="row"><div class="main"><div class="t">'+esc(x.note||x.cat)+'</div><div class="m">'+fmtDate(x.date)+' · '+esc(x.cat)+'</div></div><span class="badge '+(x.type==='收入'?'green':'red')+'">'+(x.type==='收入'?'+':'-')+'¥'+x.amount+'</span>'+opsDel(x.id)+'</div>').join('')||'<div class="empty">还没有记账</div>'}</div></div>`;
+}
+function openFinModal(){openModal(`<h3>记一笔</h3>
+   <div class="field"><label>类型</label><select id="fType"><option>支出</option><option>收入</option></select></div>
+   <div class="field"><label>分类</label><select id="fCat"><option>生活开销</option><option>学术开销</option><option>待报销</option><option>补助/奖学金</option></select></div>
+   <div class="field"><label>金额 (¥)</label><input id="fAmt" type="number" step="0.01"></div>
+   <div class="field"><label>日期</label><input id="fDate" type="date" value="${todayStr()}"></div>
+   <div class="field"><label>备注</label><input id="fNote"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveFin()">保存</button></div>`);}
+function saveFin(){const amt=parseFloat($('fAmt').value);if(!amt){toast('请填金额');return;}
+  const f=dbGet('finance',[]);f.push({id:uid(),type:$('fType').value,cat:$('fCat').value,amount:amt,date:$('fDate').value,note:$('fNote').value});dbSet('finance',f);closeModal();toast('已记录');render();}
+
+/* ============ SOCIAL ============ */
+function renderSocial(){
+  const s=dbGet('social',[]);
+  $('content').innerHTML=`<div class="pagehead"><h2>人际中心</h2><span class="sub">学术社交 + 人脉时钟</span><span class="spacer"></span><button class="btn sm" onclick="openSocialModal()">${ic('plus')} 添加联系人</button></div>
+   <div class="list" id="sList"></div>`;
+  const period=dbGet('settings',{}).contactPeriod||14;
+  $('sList').innerHTML=s.length?s.map(x=>{const gap=x.last?daysBetween(x.last,todayStr()):999;const over=gap>period;
+    return '<div class="card"><div class="flex"><b>'+esc(x.name)+'</b><span class="tag b">'+esc(x.role||'')+'</span>'+(over?'<span class="badge red">'+gap+'天未联系</span>':'')+'<span class="spacer"></span>'+opsEdit(x.id)+opsDel(x.id)+'</div><div class="muted" style="font-size:12px">研究兴趣：'+esc(x.interest||'—')+'</div><div class="muted" style="font-size:12px">上次联系：'+esc(x.last||'从未')+' · 周期'+period+'天</div></div>';
+  }).join(''):'<div class="empty">还没有联系人</div>';
+}
+function openSocialModal(id){const arr=dbGet('social',[]);const x=id?arr.find(s=>s.id===id):null;
+  openModal(`<h3>${id?'编辑':'添加'}联系人</h3>
+   <div class="field"><label>姓名</label><input id="sName" value="${x?esc(x.name):''}"></div>
+   <div class="field"><label>身份（同行/合作者/导师）</label><input id="sRole" value="${x?esc(x.role||''):''}"></div>
+   <div class="field"><label>研究兴趣 / 动态</label><textarea id="sInterest">${x?esc(x.interest||''):''}</textarea></div>
+   <div class="field"><label>上次联系日期</label><input id="sLast" type="date" value="${x?x.last:''}"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveSocial('${id||''}')">保存</button></div>`);}
+function saveSocial(id){const arr=dbGet('social',[]);const d={name:$('sName').value.trim(),role:$('sRole').value,interest:$('sInterest').value.trim(),last:$('sLast').value};
+  if(!d.name){toast('请填姓名');return;}if(id){Object.assign(arr.find(s=>s.id===id),d);}else{d.id=uid();arr.push(d);}dbSet('social',arr);closeModal();toast('已保存');render();}
+
+/* ============ STUDY ============ */
+function renderStudy(){
+  const s=dbGet('study',[]);
+  const sentences=dbGet('sentences',[]);
+  $('content').innerHTML=`<div class="pagehead"><h2>学习中心</h2><span class="sub">英语学术化 + 技能进度</span><span class="spacer"></span><button class="btn sm" onclick="openStudyModal()">${ic('plus')} 添加技能</button></div>
+   <div class="card"><h3>${ic('fire')} 技能学习进度</h3><div class="list">${s.length?s.map(x=>'<div class="card tint" style="margin-bottom:8px"><div class="flex"><b>'+esc(x.name)+'</b><span class="spacer"></span>'+opsEdit(x.id)+opsDel(x.id)+'</div><div class="muted" style="font-size:12px">已学'+(x.hours||0)+'h · 熟练度'+(x.mastery||0)+'% · 目标：'+esc(x.goal||'')+'</div><div class="bar"><i style="width:'+(x.mastery||0)+'%"></i></div></div>').join(''):'<div class="empty">还没有技能</div>'}</div></div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('book')} 英语学术句型库 (${sentences.length})</h3><div class="field"><input id="sentInput" placeholder="粘贴好句型，回车收藏"><select id="sentScene" style="width:auto;margin-left:6px"><option>引言</option><option>方法</option><option>结果</option><option>讨论</option><option>摘要</option></select><button class="btn sm" onclick="addSentence()">收藏</button></div><div class="list">${sentences.map(x=>'<div class="row"><div class="main"><div class="t">'+esc(x.text)+'</div><div class="m">'+esc(x.scene)+'</div></div>'+(x.fav?'<span class="badge green">收藏</span>':'')+'<button class="btn ghost sm" onclick="toggleFav(\''+x.id+'\')">★</button>'+opsDel('sentences',x.id)+'</div>').join('')}</div></div>`;
+}
+function openStudyModal(id){const arr=dbGet('study',[]);const x=id?arr.find(s=>s.id===id):null;
+  openModal(`<h3>${id?'编辑':'添加'}技能</h3>
+   <div class="field"><label>技能名称</label><input id="stName" value="${x?esc(x.name):''}" placeholder="Python/R/LaTeX…"></div>
+   <div class="field"><label>已学时长(h)</label><input id="stHours" type="number" value="${x?x.hours||0:0}"></div>
+   <div class="field"><label>熟练度 %</label><input id="stMas" type="number" value="${x?x.mastery||0:0}"></div>
+   <div class="field"><label>学习目标</label><input id="stGoal" value="${x?esc(x.goal||''):''}" placeholder="两个月内学会ggplot2"></div>
+   <div class="field"><label>资源链接/书名</label><input id="stRes" value="${x?esc(x.res||''):''}"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveStudy('${id||''}')">保存</button></div>`);}
+function saveStudy(id){const arr=dbGet('study',[]);const d={name:$('stName').value.trim(),hours:parseFloat($('stHours').value||0),mastery:parseInt($('stMas').value||0),goal:$('stGoal').value,res:$('stRes').value};
+  if(!d.name){toast('请填名称');return;}if(id){Object.assign(arr.find(s=>s.id===id),d);}else{d.id=uid();arr.push(d);addPoints('添加技能',5);}dbSet('study',arr);closeModal();toast('已保存');render();}
+function addSentence(){const t=$('sentInput').value.trim();if(!t)return;const arr=dbGet('sentences',[]);arr.push({id:uid(),text:t,scene:$('sentScene').value,fav:false});dbSet('sentences',arr);$('sentInput').value='';toast('已收藏');render();}
+function toggleFav(id){const arr=dbGet('sentences',[]);const x=arr.find(s=>s.id===id);if(x){x.fav=!x.fav;dbSet('sentences',arr);render();}}
+
+/* ============ DIARY ============ */
+function renderDiary(){
+  const d=dbGet('diary',[]).sort((a,b)=>(b.time||'').localeCompare(a.time||''));
+  $('content').innerHTML=`<div class="pagehead"><h2>日记与素材</h2><span class="sub">科研日志 / 随笔 / 素材</span><span class="spacer"></span><button class="btn sm" onclick="openDiaryModal()">${ic('plus')} 写一笔</button></div>
+   <div class="field"><input id="memoQuick" placeholder="随手记一笔，回车保存" onkeydown="if(event.key==='Enter')quickMemo()"></div>
+   <div class="card"><h3>${ic('note')} 日记 / 随笔</h3><div class="list">${d.length?d.map(x=>'<div class="card tint" style="margin-bottom:8px"><div class="flex"><span class="tag '+(x.type==='科研日志'?'b':x.type==='随笔'?'r':'o')+'">'+esc(x.type)+'</span><span class="muted" style="font-size:11px">'+esc(x.time||'').slice(0,16).replace('T',' ')+'</span><span class="spacer"></span>'+opsDel(x.id)+'</div><div>'+esc(x.content)+'</div>'+(x.gratitude?'<div class="muted" style="font-size:12px;margin-top:4px">感恩：'+esc(x.gratitude)+'</div>':'')+(x.achievement?'<div class="muted" style="font-size:12px">成就：'+esc(x.achievement)+'</div>':'')+'</div>').join(''):'<div class="empty">还没有日记</div>'}</div></div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('eye')} 灵感素材</h3><div class="list">${dbGet('materials',[]).map(x=>'<div class="card" style="margin-bottom:8px"><div class="t">'+esc(x.text)+'</div><div class="muted" style="font-size:12px">用途：'+esc(x.use||'—')+' · '+esc(x.tag||'')+'</div></div>').join('')||'<div class="empty">跨界素材会收集在这里</div>'}</div></div>`;
+}
+function quickMemo(){const v=$('memoQuick').value.trim();if(!v)return;const m=dbGet('memos',[]);m.push({id:uid(),text:v,time:new Date().toISOString()});dbSet('memos',m);$('memoQuick').value='';toast('已记录');render();}
+function openDiaryModal(){openModal(`<h3>写日记 / 随笔</h3>
+   <div class="field"><label>类型</label><select id="dType"><option>科研日志</option><option>随笔</option><option>素材灵感</option></select></div>
+   <div class="field"><label>内容</label><textarea id="dContent"></textarea></div>
+   <div class="field"><label>感恩事件（随笔可选）</label><input id="dGrat" placeholder="今天值得感恩的事"></div>
+   <div class="field"><label>成就事件（随笔可选）</label><input id="dAch" placeholder="今天的小成就"></div>
+   <div class="foot"><button class="btn soft" onclick="closeModal()">取消</button><button class="btn" onclick="saveDiary()">保存</button></div>`);}
+function saveDiary(){const content=$('dContent').value.trim();if(!content){toast('请填写内容');return;}
+  const type=$('dType').value;
+  if(type==='素材灵感'){const m=dbGet('materials',[]);m.push({id:uid(),text:content,use:$('dGrat').value,tag:$('dAch').value});dbSet('materials',m);}
+  else{const d=dbGet('diary',[]);d.push({id:uid(),type,content,gratitude:$('dGrat').value,achievement:$('dAch').value,time:new Date().toISOString()});dbSet('diary',d);}
+  closeModal();toast('已保存');render();}
+
+/* ============ CALENDAR ============ */
+let calMonth=new Date().getMonth(),calYear=new Date().getFullYear();
+function renderCalendar(){
+  const tasks=dbGet('tasks',[]);
+  const y=calYear,m=calMonth;
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  let cells='';
+  for(let i=0;i<first;i++)cells+='<div></div>';
+  for(let d=1;d<=days;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const cnt=tasks.filter(t=>t.due===ds).length;const isToday=ds===todayStr();
+    const bg=isToday?'var(--pri-l)':'#fff';
+    const col=isToday?'color:var(--pri-d)':'';
+    const badgeCls=tasks.some(t=>t.due===ds&&!t.done&&daysBetween(todayStr(),ds)<0)?'red':'gray';
+    const cellInner=cnt?'<div style="margin-top:4px"><span class="badge '+badgeCls+'">'+cnt+'任务</span></div>':'';
+    cells+='<div onclick="selDay(\''+ds+'\')" style="border:1px solid var(--line);border-radius:12px;padding:8px;min-height:64px;background:'+bg+';cursor:pointer"><b style="'+col+'">'+d+'</b>'+cellInner+'</div>';
+  }
+  const focus=dbGet('focus',{});
+  $('content').innerHTML=`<div class="pagehead"><h2>日历视图</h2><span class="sub">${y}年 ${m+1}月</span>
+     <button class="btn ghost sm" onclick="changeMonth(-1)">‹</button><button class="btn ghost sm" onclick="changeMonth(1)">›</button>
+     <button class="btn ghost sm" onclick="calMonth=new Date().getMonth();calYear=new Date().getFullYear();renderCalendar()">今天</button></div>
+   <div class="tiles" style="margin-bottom:12px">
+     <div class="tile"><b>${computeProgressPct()}</b><small>学业进度</small></div>
+     <div class="tile"><b>${Math.round((focus[todayStr()]||0)/60)}m</b><small>今日专注</small></div>
+     <div class="tile"><b>${dbGet('tasks',[]).filter(t=>!t.done).length}</b><small>进行中任务</small></div>
+     <div class="tile"><b>${streakDays()}</b><small>连续记录</small></div>
+   </div>
+   <div class="card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;font-size:12px;text-align:center;color:var(--ink2);margin-bottom:6px"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${cells}</div></div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('list')} 当日任务 <span id="calDay"></span></h3><div id="calTasks" class="list"></div>
+     <div class="field" style="margin-top:10px"><input id="memoCal" placeholder="随手记一笔"><button class="btn sm" onclick="calMemo()">记录</button></div>
+   </div>`;
+  const sel=todayStr();selDay(sel);
+}
+function computeProgressPct(){const papers=dbGet('papers',[]);const total=papers.length||1;const done=papers.filter(p=>p.status==='发表').length;return Math.min(100,Math.round((done/total)*100*3+ (streakDays()>0?20:0) + (dbGet('tasks',[]).filter(t=>t.done).length>0?15:0)))+'%';}
+function changeMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function selDay(ds){const el=$('calDay');if(el)el.textContent=ds;const tasks=dbGet('tasks',[]).filter(t=>t.due===ds);
+  const box=$('calTasks');if(box)box.innerHTML=tasks.length?tasks.map(t=>'<div class="row"><div class="main"><div class="t">'+esc(t.title)+'</div><div class="m"><span class="prio '+(t.prio==='高'?'h':t.prio==='中'?'m':'l')+'">'+t.prio+'</span></div><div class="bar"><i style="width:'+(t.progress||0)+'%"></i></div></div>'+(t.done?'<span class="badge green">已完成</span>':'<button class="btn sm" onclick="quickDone(\''+t.id+'\')">完成</button>')+'</div>').join(''):'<div class="empty">这一天没有任务</div>';}
+function calMemo(){const v=$('memoCal').value.trim();if(!v)return;const m=dbGet('memos',[]);m.push({id:uid(),text:v,time:new Date().toISOString()});dbSet('memos',m);$('memoCal').value='';toast('已记录');}
+
+/* ============ SETTINGS ============ */
+function renderSettings(){
+  const s=dbGet('settings',{});const p=dbGet('profile',{});const sp=(s.sync&&s.sync.provider)||((s.sync&&s.sync.url)?'supabase':'github');
+  $('content').innerHTML=`<div class="pagehead"><h2>全局设置</h2><span class="sub">个性化 + 数据备份</span></div>
+   <div class="card"><h3>${ic('user')} 个人资料</h3>
+     <div class="field"><label>姓名</label><input id="pName" value="${esc(p.name||'')}"></div>
+     <div class="field"><label>学校 / 院系 / 专业</label><input id="pSchool" value="${esc(p.school||'')}"></div>
+     <div class="field"><label>年级</label><input id="pGrade" value="${esc(p.grade||'硕士·第1年')}"></div>
+     <div class="field"><label>入学日期</label><input id="pEnroll" type="date" value="${esc(p.enroll||'')}"></div>
+     <button class="btn soft sm" onclick="saveProfile()">保存资料</button>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>${ic('gear')} 个性化参数</h3>
+     <div class="kv"><span>每日押注默认积分</span><input id="sStake" type="number" value="${s.stakeDefault||50}" style="width:80px"></div>
+     <div class="kv"><span>番茄钟时长(分)</span><input id="sPomo" type="number" value="${s.pomo||25}" style="width:80px"></div>
+     <div class="kv"><span>每日饮水目标(杯)</span><input id="sWater" type="number" value="${s.waterGoal||8}" style="width:80px"></div>
+     <div class="kv"><span>联系提醒周期(天)</span><input id="sPeriod" type="number" value="${s.contactPeriod||14}" style="width:80px"></div>
+     <button class="btn soft sm" onclick="saveSettings()">保存设置</button>
+   </div>
+   <div class="card tint" style="margin-top:14px"><h3>${ic('bolt')} 数据管理</h3>
+     <div class="flex">
+       <button class="btn" onclick="doExport()">${ic('copy')} 导出JSON备份</button>
+       <button class="btn ghost" onclick="doImport()">${ic('link')} 导入恢复</button>
+       <button class="btn ghost" onclick="clearDemo()">清空示例数据</button>
+     </div>
+     <div class="dangerzone" style="margin-top:12px"><b style="color:var(--bad)">危险操作</b><button class="btn danger sm" onclick="wipeAll()">清空全部数据</button><div class="muted" style="font-size:12px;margin-top:6px">将删除所有本地数据，需二次确认。</div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>${ic('link')} 云端同步</h3>
+     <div class="kv"><span>启用同步</span><input type="checkbox" id="sSyncOn" ${s.sync&&s.sync.enabled?'checked':''}></div>
+     <div class="kv"><span>提供方</span><select id="sSyncProv" onchange="toggleSyncProv()">
+        <option value="github" ${sp==='github'?'selected':''}>GitHub</option>
+        <option value="supabase" ${sp==='supabase'?'selected':''}>Supabase</option>
+     </select></div>
+     <div id="ghBox" style="display:${sp==='github'?'block':'none'}">
+       <div class="field"><label>GitHub 用户名（仓库所有者）</label><input id="sGhOwner" value="${esc((s.sync&&s.sync.ghOwner)||'')}" placeholder="你的 GitHub 用户名"></div>
+       <div class="field"><label>仓库名</label><input id="sGhRepo" value="${esc((s.sync&&s.sync.ghRepo)||'ms-workbench')}" placeholder="ms-workbench"></div>
+       <div class="field"><label>分支</label><input id="sGhBranch" value="${esc((s.sync&&s.sync.ghBranch)||'main')}" placeholder="main"></div>
+       <div class="field"><label>数据文件路径</label><input id="sGhPath" value="${esc((s.sync&&s.sync.ghPath)||'data/workbench.json')}" placeholder="data/workbench.json"></div>
+       <div class="field"><label>访问令牌 PAT</label><input id="sGhPat" type="password" value="${esc((s.sync&&s.sync.ghPat)||'')}" placeholder="github_pat_..."></div>
+     </div>
+     <div id="sbBox" style="display:${sp==='supabase'?'block':'none'}">
+       <div class="field"><label>Supabase 项目 URL</label><input id="sSyncUrl" value="${esc((s.sync&&s.sync.url)||'')}" placeholder="https://xxxx.supabase.co"></div>
+       <div class="field"><label>Anon 公开 Key</label><input id="sSyncKey" value="${esc((s.sync&&s.sync.anonKey)||'')}" placeholder="eyJhbGci..."></div>
+     </div>
+     <div class="field"><label>同步口令（加密用，多设备须一致）</label><input id="sSyncPass" type="password" value="${esc((s.sync&&s.sync.passphrase)||'')}" placeholder="设置一个强口令"></div>
+     <div class="flex">
+       <button class="btn soft sm" onclick="saveSync()">保存同步设置</button>
+       <button class="btn ghost sm" onclick="manualSync()">立即拉取+上传</button>
+     </div>
+     <div class="note">数据上传前会用「同步口令」AES 加密，云端只存密文。GitHub 方式：在 GitHub <b>Settings → Developer settings → Fine-grained tokens</b> 新建令牌，仅授权本仓库的 <b>Contents: Read and Write</b>，把令牌填到上方。仓库设为私有更安全。多设备填同一套「用户名+仓库+分支+PAT+口令」即可自动同步。</div>
+   </div>`;
+}
+function saveProfile(){const p=dbGet('profile',{});p.name=$('pName').value;p.school=$('pSchool').value;p.grade=$('pGrade').value;p.enroll=$('pEnroll').value;dbSet('profile',p);toast('已保存');refreshTop();}
+function saveSettings(){const s=dbGet('settings',{});s.stakeDefault=parseInt($('sStake').value||50);s.pomo=parseInt($('sPomo').value||25);s.waterGoal=parseInt($('sWater').value||8);s.contactPeriod=parseInt($('sPeriod').value||14);dbSet('settings',s);toast('已保存');}
+function doExport(){const keys=Object.keys(localStorage).filter(k=>k.startsWith(PREFIX));const data={};keys.forEach(k=>{try{data[k.replace(PREFIX,'')]=JSON.parse(localStorage.getItem(k));}catch(e){data[k.replace(PREFIX,'')]=localStorage.getItem(k);}});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='博士生成长台备份_'+todayStr()+'.json';a.click();toast('已导出 '+keys.length+' 项数据');}
+function doImport(){const inp=$('fileInput');inp.value='';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const data=JSON.parse(rd.result);Object.keys(data).forEach(k=>{localStorage.setItem(PREFIX+k,typeof data[k]==='string'?data[k]:JSON.stringify(data[k]));});toast('导入成功，刷新页面');render();}catch(e){toast('文件格式错误');}};rd.readAsText(f);};inp.click();}
+async function wipeAll(){const ok=await confirmDialog('确定清空全部本地数据？此操作不可撤销，建议先导出备份。');if(ok){Object.keys(localStorage).filter(k=>k.startsWith(PREFIX)).forEach(k=>localStorage.removeItem(k));toast('已清空');render();}}
+function clearDemo(){const demo=dbGet('demoDone',false);if(!demo){toast('当前没有示例数据需要清空');return;}const keys=['tasks','papers','meetings','pointsLog','stake','ideas'];keys.forEach(k=>localStorage.removeItem(PREFIX+k));dbSet('demoDone',false);toast('示例数据已清空');render();}
+
+/* ============ MODALS REGISTRY ============ */
+const MODALS={papers:openPaperModal,meetings:openMeetingModal,exps:openExpModal,plans:openPlanModal,review:openReviewModal,fin:openFinModal,social:openSocialModal,study:openStudyModal,diary:openDiaryModal,lit:openLitRecModal,ideas:openIdeaModal};
+
+/* ============ MORNING POPUP ============ */
+function showMorning(){
+  const last=dbGet('morningDate','');
+  if(last===todayStr())return;
+  const stake=dbGet('stake',{});
+  const tasks=dbGet('tasks',[]);
+  const topTask=tasks.find(t=>!t.done&&t.prio==='高')||tasks.find(t=>!t.done);
+  const mentorLog=dbGet('mentorLog',[]).filter(l=>l.time.slice(0,10)===yesterday());
+  const fortuneStars=1+(parseInt(yesterday().replace(/-/g,''))*7%5);
+  const box=$('morningBox');
+  box.innerHTML=`<h2>早安，研究生 🌸</h2><div class="d">${fmtDate(todayStr())} · 新的一天</div>
+    <div class="mstat">
+      <div class="m"><b>${dbGet('pointsLog',[]).filter(l=>l.time.slice(0,10)===yesterday()&&l.delta>0).reduce((s,l)=>s+l.delta,0)}</b><small>昨日赚分</small></div>
+      <div class="m"><b>${getLevel(totalPoints()).name}</b><small>当前等级</small></div>
+      <div class="m"><b>${mentorLog.length}</b><small>昨日应答</small></div>
+    </div>
+    <div class="mrow"><span class="lab">今日科研运势</span><div class="stars">${'★'.repeat(fortuneStars)}${'☆'.repeat(5-fortuneStars)}</div></div>
+    <div class="mrow"><span class="lab">今日核心任务承诺</span><div>${topTask?esc(topTask.title):'还没设，去首页加一个'}</div></div>
+    <div class="field" style="margin-top:12px"><label>今日押注积分（完成翻倍返还）</label><input id="mStake" type="number" value="${dbGet('settings',{}).stakeDefault||50}"></div>
+    <button class="btn" style="width:100%" onclick="morningConfirm()">${ic('check')} 确认开始今天</button>`;
+  $('morning').classList.add('show');
+}
+function yesterday(){const d=new Date();d.setDate(d.getDate()-1);return d.toISOString().slice(0,10);}
+function morningConfirm(){
+  const amt=parseInt($('mStake').value||dbGet('settings',{}).stakeDefault||50);
+  const tasks=dbGet('tasks',[]);const top=tasks.find(t=>!t.done&&t.prio==='高')||tasks.find(t=>!t.done);
+  if(top){const cur=dbGet('stake',{});if(cur.date!==todayStr()){dbSet('stake',{date:todayStr(),taskId:top.id,taskTitle:top.title,amount:amt,settled:false});addPoints('今日押注扣除',-amt);}}
+  dbSet('morningDate',todayStr());
+  $('morning').classList.remove('show');toast('开始今天 · 加油');render();
+}
+$('btnMorning').onclick=()=>{$('morning').classList.add('show');showMorning();};
+$('btnExport').onclick=doExport;
+$('btnImport').onclick=doImport;
+$('btnSearch').onclick=openSearch;
+$('searchBg').addEventListener('click',e=>{if(e.target===$('searchBg'))closeSearch();});
+$('searchInput').addEventListener('input',e=>renderSearch(e.target.value));
+
+/* ============ DEMO DATA ============ */
+function initDemo(){
+  if(dbGet('demoDone',false))return;
+  const y=new Date();y.setDate(y.getDate()-6);const ystr=y.toISOString().slice(0,10);
+  const ov=new Date();ov.setDate(ov.getDate()-3);const ovstr=ov.toISOString().slice(0,10);
+  dbSet('tasks',[
+    {id:uid(),title:'完成论文第二章初稿',done:false,progress:30,cat:'核心·科研',prio:'高',due:ovstr},
+    {id:uid(),title:'精读3篇催化相关文献',done:false,progress:0,cat:'文献阅读',prio:'中',due:todayStr()},
+    {id:uid(),title:'回复导师关于实验方案的邮件',done:true,progress:100,cat:'日常事务',prio:'中',due:ystr,doneTime:new Date().toISOString()},
+    {id:uid(),title:'健身房练腿',done:false,progress:0,cat:'离上岸更近',prio:'低',due:null}
+  ]);
+  const p={id:uid(),title:'MOF衍生碳材料活化PMS研究',journal:'Applied Catalysis B',doi:'10.1016/j.apcatb.2025.123',status:'返修',due:ovstr,dates:{'已投':'2025-03-01','返修':'2025-06-10'}};
+  dbSet('papers',[p]);
+  dbSet('meetings',[{id:uid(),mentor:'张教授',date:ystr,gain:'导师建议把对照实验补齐，重点看自由基寿命差异',doubt:'催化剂实际投加量是否合理？',next:'本周内补两组对照，重新跑EPR'}]);
+  dbSet('ideas',[{id:uid(),text:'可以用DMPO和TEMP双探针区分¹O₂和·OH',tag:'方法思路',time:new Date().toISOString()}]);
+  dbSet('litRec',[{id:uid(),title:'Singlet Oxygen Generation in PMS Activation',source:'Angew Chem',year:2024,tags:'精读',link:'10.1002/anie.2024.001',direction:'PMS活化/非自由基路径',abstract:'非自由基路径主导时¹O₂是关键活性物种',keypoints:'溶剂效应显著影响¹O₂生成；可在讨论部分强调溶剂效应',time:new Date().toISOString()}]);
+  dbSet('study',[{id:uid(),name:'Python数据分析',hours:24,mastery:60,goal:'两个月内独立跑完DFT后处理',res:'《Python数据科学手册》'}]);
+  dbSet('health',{[ystr]:{weight:68.5,water:6,break:1,sleep:7,emo:4,reason:'无',exercise:30,penalty:0},[todayStr()]:{weight:68.2,water:5,break:1,sleep:6.5,emo:3,reason:'太累',exercise:0,penalty:0}});
+  dbSet('finance',[{id:uid(),type:'收入',cat:'补助/奖学金',amount:2000,date:ystr,note:'月度补助'},{id:uid(),type:'支出',cat:'学术开销',amount:1200,date:ystr,note:'版面费垫付'},{id:uid(),type:'支出',cat:'待报销',amount:1200,date:ystr,note:'版面费待报销'}]);
+  dbSet('social',[{id:uid(),name:'李同学',role:'同门',interest:'也在做PMS活化',last:ovstr}]);
+  // points log
+  const log=[];let bal=0;
+  [{r:'初始积分',d:200},{r:'论文发表筹备',d:100},{r:'精读文献',d:50},{r:'导师应答使用',d:2},{r:'健康打卡',d:5},{r:'记录灵感',d:15},{r:'制定计划',d:5}].forEach(x=>{bal+=x.d;log.push({id:uid(),time:new Date().toISOString(),reason:x.r,delta:x.d,balance:bal});});
+  // a fail example for demo
+  dbSet('failLog',[{date:ovstr,task:'上周拖延的组会PPT'}]);
+  dbSet('pointsLog',log);
+  dbSet('demoDone',true);
+  dbSet('milestone',{ '入学':{status:'已完成',date:'2022-09-01'},'开题':{status:'已完成',date:'2023-12-01'},'中期考核':{status:'进行中',date:''},'预答辩':{status:'未开始',date:''},'送审':{status:'未开始',date:''},'答辩':{status:'未开始',date:''},'毕业':{status:'未开始',date:''}});
+}
+
+/* ============ BOOT ============ */
+initDemo();
+(async()=>{
+  try{const n=await syncPull();if(n>0){toast('已从云端同步 '+n+' 项');}syncStatus(getSyncConfig()?'synced':'off');}
+  catch(e){syncStatus('error',e.message);}
+  render();
+  setTimeout(showMorning,600);
+})();
+</script>
+</body>
+</html>
